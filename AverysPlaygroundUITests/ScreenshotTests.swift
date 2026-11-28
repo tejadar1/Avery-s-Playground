@@ -261,12 +261,14 @@ final class ScreenshotTests: XCTestCase {
             sleep(1)
             let tile = button(game.title)
             // The grid only makes tiles as they come into view: scroll down to the later ones
-            for _ in 0..<7 where !tile.waitForExistence(timeout: 1) { app.swipeUp() }
+            // Learn has 22 tiles, so the last ones can take many swipes
+            for _ in 0..<14 where !tile.waitForExistence(timeout: 1) { app.swipeUp() }
             // A tap during the trip home can be missed (it was once, on iPad landscape): go home and open the section again.
             for _ in 0..<2 where !tile.waitForExistence(timeout: 3) {
                 goHome()
                 tap(section)
                 sleep(1)
+                for _ in 0..<14 where !tile.waitForExistence(timeout: 1) { app.swipeUp() }
             }
             tap(tile)
             // A tap can be missed (the Stories tile once didn't open on iPad): tap again if the game isn't showing.
@@ -333,8 +335,10 @@ final class ScreenshotTests: XCTestCase {
             return XCTFail("Couldn't find \(element.description)", file: file, line: line)
         }
         let screen = app.windows.firstMatch.frame
-        for _ in 0..<6 where !element.isHittable {
+        // Judged by its frame, not isHittable: asking an off-screen element if it's hittable can fail the test
+        for _ in 0..<6 {
             let frame = element.frame
+            if frame.isEmpty { sleep(1); continue }  // still being laid out
             let rows = app.scrollViews.containing(NSPredicate(format: "label == %@", element.label))
             let row = rows.element(boundBy: max(0, rows.count - 1))
             if frame.midY > screen.maxY { app.swipeUp() }
