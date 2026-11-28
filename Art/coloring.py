@@ -76,6 +76,8 @@ class Page:
 
 PAGES = []
 CHARACTERS = {}  # picture name -> (page, crop box x, y, w, h) for the colored picture
+# Finishing touches drawn on a character's picture only, not its coloring page: blush, an open smile, shine
+EXTRAS = {'sprinkle': '<path d="M246 70 C234 80 228 92 230 102 M218 150 C212 158 212 166 216 172" fill="none" stroke="#E2C4FB" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="302" cy="136" rx="8" ry="5" fill="#F49AC1" opacity=".7"/><path transform="translate(-5 -4)" d="M311 143 Q320 150 330 147 Q327 155 319 155 Q312 153 311 143Z" fill="#F07C8C" stroke="#4A2C2A" stroke-width="2.5" stroke-linejoin="round"/><circle cx="296.5" cy="116" r="1.5" fill="#fff"/><path d="M334 27 Q335.8 34.2 343 36 Q335.8 37.8 334 45 Q332.2 37.8 325 36 Q332.2 34.2 334 27Z" fill="#F6C945" stroke="#4A2C2A" stroke-width="2.5" stroke-linejoin="round"/><path d="M252 20 Q253.2 24.8 258 26 Q253.2 27.2 252 32 Q250.8 27.2 246 26 Q250.8 24.8 252 20Z" fill="#F6C945" stroke="#4A2C2A" stroke-width="2.5" stroke-linejoin="round"/>', 'bolt': '<path d="M188 111 Q200 120 212 111 Q210 124 200 124 Q190 124 188 111Z" fill="#fff" stroke="#4A2C2A" stroke-width="2.5" stroke-linejoin="round"/><path d="M193 119 Q200 123 207 119 Q204 124 200 124 Q196 124 193 119Z" fill="#F07C8C"/><circle cx="180" cy="92" r="2.6" fill="#fff"/><circle cx="216" cy="92" r="2.6" fill="#fff"/><path d="M164 84 l10 -9 M164 94 l5 -5 M164 186 l12 -11" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".75"/><path d="M226 23 Q227.4 28.6 233 30 Q227.4 31.4 226 37 Q224.6 31.4 219 30 Q224.6 28.6 226 23Z" fill="#F6C945" stroke="#4A2C2A" stroke-width="2.5" stroke-linejoin="round"/>'}
 
 
 def page(key, name):
@@ -465,5 +467,5 @@ if __name__ == '__main__':
     for p in PAGES:
         (ROOT / 'Art' / 'coloring' / f'{p.key}.svg').write_text(line_svg(p))
     for name, (p, crop) in CHARACTERS.items():
-        (ROOT / 'Art' / 'pictures' / f'{name}.svg').write_text(colored_svg(p, crop, with_background=False))
+        (ROOT / 'Art' / 'pictures' / f'{name}.svg').write_text(colored_svg(p, crop, with_background=False).replace('</svg>', EXTRAS.get(name, '') + '\n</svg>'))
     (ROOT / 'AverysPlayground' / 'Activities' / 'ColoringArt.swift').write_text(swift())

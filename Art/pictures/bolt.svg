@@ -90,4 +90,5 @@
 <path d="M188 112 Q200 122 212 112" fill="none" stroke="#4A2C2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M186 92 L188 90 M222 92 L224 90" fill="none" stroke="#4A2C2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M150 236 h14 M236 236 h14" fill="none" stroke="#4A2C2A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M188 111 Q200 120 212 111 Q210 124 200 124 Q190 124 188 111Z" fill="#fff" stroke="#4A2C2A" stroke-width="2.5" stroke-linejoin="round"/><path d="M193 119 Q200 123 207 119 Q204 124 200 124 Q196 124 193 119Z" fill="#F07C8C"/><circle cx="180" cy="92" r="2.6" fill="#fff"/><circle cx="216" cy="92" r="2.6" fill="#fff"/><path d="M164 84 l10 -9 M164 94 l5 -5 M164 186 l12 -11" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".75"/><path d="M226 23 Q227.4 28.6 233 30 Q227.4 31.4 226 37 Q224.6 31.4 219 30 Q224.6 28.6 226 23Z" fill="#F6C945" stroke="#4A2C2A" stroke-width="2.5" stroke-linejoin="round"/>
 </svg>
