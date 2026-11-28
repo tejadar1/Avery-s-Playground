@@ -420,7 +420,7 @@ def colored_svg(p, crop=None, with_background=True):
     out, n = [], 0
     if not with_background:
         # Like Coco: one thick outline round the whole character, then thinner lines inside
-        out += [f'<path d="{d}" fill="{O}" stroke="{O}" stroke-width="10" stroke-linejoin="round"/>' for d, _, _ in p.parts[p.background:]]
+        out += [f'<path d="{d}" fill="{O}" stroke="{O}" stroke-width="7.5" stroke-linejoin="round"/>' for d, _, _ in p.parts[p.background:]]
     for i, (d, fill, shade) in enumerate(p.parts):
         if not with_background and i < p.background:
             continue
