@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
   <!-- A cute Long-Neck, built like Coco: one thick outline round the silhouette, two-tone colors, glossy dot eyes. -->
   <defs><g id="d"><path d="M54 126 C38 134 18 136 4 128 C1 124 5 119 10 121 C24 125 40 118 52 108Z"/><path d="M108 106 C122 82 128 58 132 40 L158 40 C154 64 146 94 132 122Z"/><ellipse cx="86" cy="122" rx="48" ry="34"/><path d="M62 138 h24 v36 a8 8 0 0 1 -8 8 h-8 a8 8 0 0 1 -8 -8Z"/><path d="M110 136 h24 v38 a8 8 0 0 1 -8 8 h-8 a8 8 0 0 1 -8 -8Z"/><ellipse cx="154" cy="34" rx="30" ry="20"/></g><clipPath id="c0"><path d="M54 126 C38 134 18 136 4 128 C1 124 5 119 10 121 C24 125 40 118 52 108Z"/></clipPath><clipPath id="c1"><path d="M108 106 C122 82 128 58 132 40 L158 40 C154 64 146 94 132 122Z"/></clipPath><clipPath id="c2"><ellipse cx="86" cy="122" rx="48" ry="34"/></clipPath><clipPath id="c3"><path d="M62 138 h24 v36 a8 8 0 0 1 -8 8 h-8 a8 8 0 0 1 -8 -8Z"/></clipPath><clipPath id="c4"><path d="M110 136 h24 v38 a8 8 0 0 1 -8 8 h-8 a8 8 0 0 1 -8 -8Z"/></clipPath><clipPath id="c5"><ellipse cx="154" cy="34" rx="30" ry="20"/></clipPath></defs>
-  <path d="M50 134 h18 v34 a8 8 0 0 1 -8 8 h-2 a8 8 0 0 1 -8 -8Z" fill="#8B6CC8" stroke="#4A2C2A" stroke-width="3" stroke-linejoin="round"/><path d="M104 134 h18 v34 a8 8 0 0 1 -8 8 h-2 a8 8 0 0 1 -8 -8Z" fill="#8B6CC8" stroke="#4A2C2A" stroke-width="3" stroke-linejoin="round"/>
-  <use href="#d" fill="#4A2C2A" stroke="#4A2C2A" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M50 134 h18 v34 a8 8 0 0 1 -8 8 h-2 a8 8 0 0 1 -8 -8Z" fill="#8B6CC8" stroke="#4A2C2A" stroke-width="2.2" stroke-linejoin="round"/><path d="M104 134 h18 v34 a8 8 0 0 1 -8 8 h-2 a8 8 0 0 1 -8 -8Z" fill="#8B6CC8" stroke="#4A2C2A" stroke-width="2.2" stroke-linejoin="round"/>
+  <use href="#d" fill="#4A2C2A" stroke="#4A2C2A" stroke-width="4.5" stroke-linejoin="round"/>
   <path d="M54 126 C38 134 18 136 4 128 C1 124 5 119 10 121 C24 125 40 118 52 108Z" fill="#A88BE0"/><ellipse clip-path="url(#c0)" cx="28" cy="140" rx="40" ry="10" fill="#8B6CC8"/><path d="M108 106 C122 82 128 58 132 40 L158 40 C154 64 146 94 132 122Z" fill="#A88BE0"/><ellipse clip-path="url(#c1)" cx="160" cy="96" rx="20" ry="60" fill="#8B6CC8"/><ellipse cx="86" cy="122" rx="48" ry="34" fill="#A88BE0"/><ellipse clip-path="url(#c2)" cx="86" cy="164" rx="64" ry="22" fill="#8B6CC8"/><path d="M62 138 h24 v36 a8 8 0 0 1 -8 8 h-8 a8 8 0 0 1 -8 -8Z" fill="#A88BE0"/><ellipse clip-path="url(#c3)" cx="74" cy="186" rx="18" ry="8" fill="#8B6CC8"/><path d="M110 136 h24 v38 a8 8 0 0 1 -8 8 h-8 a8 8 0 0 1 -8 -8Z" fill="#A88BE0"/><ellipse clip-path="url(#c4)" cx="122" cy="186" rx="18" ry="8" fill="#8B6CC8"/><ellipse cx="154" cy="34" rx="30" ry="20" fill="#A88BE0"/><ellipse clip-path="url(#c5)" cx="154" cy="62" rx="40" ry="12" fill="#8B6CC8"/>
   <g fill="#C9B5F0"><circle cx="72" cy="104" r="7"/><circle cx="92" cy="96" r="5"/><circle cx="58" cy="118" r="4.5"/><circle cx="104" cy="110" r="3.5"/><circle cx="136" cy="68" r="3.5"/></g>
-  <path d="M70 94 q16 -10 36 -6 M138 18 q10 -6 22 -4" fill="none" stroke="#C9B5F0" stroke-width="4" stroke-linecap="round"/>
+  <path d="M70 94 q16 -10 36 -6 M138 18 q10 -6 22 -4" fill="none" stroke="#C9B5F0" stroke-width="3.2" stroke-linecap="round"/>
   <circle cx="150" cy="30" r="8" fill="#2B2A33"/><circle cx="147.2" cy="26.8" r="3.04" fill="#fff"/><circle cx="152.4" cy="33.2" r="1.28" fill="#fff"/>
-  <path d="M140 18 q9 -5 18 0" fill="none" stroke="#4A2C2A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M140 18 q9 -5 18 0" fill="none" stroke="#4A2C2A" stroke-width="2.2" stroke-linecap="round"/>
   <ellipse cx="166" cy="42" rx="7.5" ry="4.5" fill="#F49AC1" opacity=".85"/>
-  <path d="M164 46 Q172 50 180 42" fill="none" stroke="#4A2C2A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M164 46 Q172 50 180 42" fill="none" stroke="#4A2C2A" stroke-width="2.2" stroke-linecap="round"/>
   <circle cx="178" cy="28" r="1.8" fill="#4A2C2A"/>
-  <path d="M70 176 v6 M80 176 v6 M118 176 v6 M128 176 v6" stroke="#4A2C2A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M70 176 v6 M80 176 v6 M118 176 v6 M128 176 v6" stroke="#4A2C2A" stroke-width="1.8" stroke-linecap="round"/>
 </svg>
