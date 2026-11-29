@@ -56,6 +56,7 @@ struct LifeCycleView: View {
                                     .foregroundStyle(Color.outline.opacity(0.5))
                             }
                             ZStack {
+                                RoundedRectangle(cornerRadius: card * 0.18).fill(.white.opacity(0.55))  // the sky's clouds don't show through
                                 RoundedRectangle(cornerRadius: card * 0.18)
                                     .strokeBorder(Color.outline.opacity(0.3), style: StrokeStyle(lineWidth: 3, dash: [8, 6]))
                                 Text("\(index + 1)").font(.kid(28)).foregroundStyle(Color.outline.opacity(0.25))

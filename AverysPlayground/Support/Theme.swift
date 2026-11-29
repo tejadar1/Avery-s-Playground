@@ -271,6 +271,7 @@ struct CocoSays: View {
             Text(joke ?? text)
                 .font(.kid(isWide ? 19 : 22))
                 .foregroundStyle(Color.outline)
+                .fixedSize(horizontal: false, vertical: true)  // never cut off with "...", even on a crowded screen
                 .padding(.leading, 28 * uiScale)
                 .padding(.trailing, 16 * uiScale)
                 .padding(.vertical, 12 * uiScale)
