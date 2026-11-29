@@ -17,4 +17,4 @@
 - Sprinkle and Bolt have thinner outlines, the same as Coco's and Avery's. The Triceratops and Long-Neck in Dino Dig are redrawn to match the new T-Rex.
 - Sprinkle and Bolt have happier faces: open smiles, rosy cheeks, extra shine in their eyes and a few sparkles.
 - Coco's speech bubble never cuts off her words with "..." (it did in Read on iPhone), and the empty spots in Life Cycles are easier to see.
-- Read works for children who can't read yet: Coco reads the sentence first and lights up each word, then the child slides Coco along under the words and hears each one. The picture is shown the whole time as a clue.
+- Read works for children who can't read yet: Coco reads the sentence first and lights up each word. Then the child slides a finger under the words like a reading pointer: the bar fills under the finger and each word is sounded out as it goes (c... a... t... cat!) so she can say it along. The picture is shown the whole time as a clue.
