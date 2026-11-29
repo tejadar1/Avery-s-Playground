@@ -1,21 +1,4 @@
-- Seven new science, building and coding games in Learn.
-- Balance Scale: drag things onto the two pans and watch the heavy side go down, or balance when they weigh the same.
-- Sink or Float: guess first, then drop it in the water and see. A wrong guess is a happy surprise.
-- Coco Code: line up arrow cards and press Go to walk Coco to her cookie, around rocks on later levels. Early coding, like the floor robots in preschool.
-- Big to Small: build a tower from the biggest block to the smallest, like the Montessori pink tower.
-- Life Cycles: put the stages in order: seed to flower, egg to hen, eggs to tadpole to frog, egg to caterpillar to cocoon to butterfly.
-- Ramps: pick a ramp and a ball, car or box, and see how far it rolls along the numbered floor. The box may get stuck on a low ramp.
-- In, On, Under: Coco asks you to put a toy on the table, under it, in the box or next to it.
-- More life in other games: the Busy Board knob keeps spinning when flicked, the fishing bobber swings on its line, sprinkles fall and bounce onto the cupcake, Mochi's ball arcs and bounces, and fruit drops into the basket with a squash.
-- Super Coco! Coco's own superhero, in her red cape and blue mask. In the new Super Coco game (in Play) you fly her around to rescue a kitty from a tree, catch a runaway balloon, put an egg back in its nest and get the puppy's ball off the roof. She also has a new book in Stories: Super Coco Saves the Day.
-- In, On, Under sits on a single floor, and the blocks in Big to Small are bigger on iPhone.
-- Two new friends for Coco: Sprinkle the unicorn and Bolt the robot, each with a book in Stories (Coco and Sprinkle the Unicorn, Bolt Builds a Bridge).
-- Coloring: 13 new pages in real coloring-book line art: Sprinkle, Bolt, Princess Marisol, a mermaid, a butterfly, a T-Rex, a rainbow castle, an ice cream cone, a kitty, an owl, a rocket, a race car and a fairy. That makes 21 pages.
-- Coloring looks like real crayon now: a little paper shows through the color, and lines hidden behind something stay hidden.
-- The home screen is simpler: three big choices, Learn, Play and Team Up. The science games are in Learn, the quiet toys (Busy Board, Blocks, Garden) are in Play, and Day & Night and Helper are in Team Up with the other things you do with a grown-up.
-- Princess Marisol is drawn head to toe now, with lighter skin, in an orange gown, waving with a big smile, the same way Avery is drawn. The T-Rex in Dino Dig is redrawn to look like a real T-Rex (big head and jaw, strong legs, long tail, tiny arms) but still cute, with big shiny eyes and a smile.
-- Sprinkle and Bolt have thinner outlines, the same as Coco's and Avery's. The Triceratops and Long-Neck in Dino Dig are redrawn to match the new T-Rex.
-- Sprinkle and Bolt have happier faces: open smiles, rosy cheeks, extra shine in their eyes and a few sparkles.
-- Coco's speech bubble never cuts off her words with "..." (it did in Read on iPhone), and the empty spots in Life Cycles are easier to see.
 - Read works for children who can't read yet: Coco reads the sentence first and lights up each word. Then the child slides a finger under the words like a reading pointer: the bar fills under the finger and each word is sounded out as it goes (c... a... t... cat!) so she can say it along. The picture is shown the whole time as a clue.
-- Rhyme Time is only about rhymes now ("which one starts with..." is Sound Spy's job), and Clap It is only about clapping the beats in a word (sounding words out is in Read now).
+- Rhyme Time is only about rhymes now ("which one starts with..." is Sound Spy's job), and Clap It is only about clapping the beats in a word.
+- Coco's speech bubble never cuts off her words with "..." (it did in Read on iPhone).
+- The empty spots in Life Cycles are easier to see.
