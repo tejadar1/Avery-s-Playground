@@ -101,7 +101,7 @@ struct ReadAlongView: View {
 
             Spacer(minLength: 0)
 
-            FlowLayout(spacing: 22 * uiScale, lineSpacing: 18 * uiScale) {
+            FlowLayout(spacing: 14 * uiScale, lineSpacing: 18 * uiScale) {
                 ForEach(Array(sentence.words.enumerated()), id: \.offset) { index, word in
                     wordView(word, index: index)
                 }
@@ -136,7 +136,7 @@ struct ReadAlongView: View {
                 }
                 Text(word.filter { !$0.isLetter }).foregroundStyle(read ? Color.outline : Color.outline.opacity(0.4))
             }
-            .font(.kid(44))
+            .font(.kid(38))  // "I see a cat." fits on one line on a phone
             .padding(.horizontal, 6 * uiScale)
             .background(RoundedRectangle(cornerRadius: 12 * uiScale).fill(Color(red: 1.0, green: 0.85, blue: 0.4).opacity(said ? 0.8 : 0)))
             .contentShape(Rectangle())
