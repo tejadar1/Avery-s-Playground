@@ -3,22 +3,15 @@ import XCTest
 @testable import AverysPlayground
 
 final class ReadAlongTests: XCTestCase {
-    func testWordsSplitIntoTheirSounds() {
-        XCTAssertEqual(ReadAlong.sounds(of: "fish"), ["f", "i", "sh"])
-        XCTAssertEqual(ReadAlong.sounds(of: "duck."), ["d", "u", "ck"], "the full stop isn't a sound")
-        XCTAssertEqual(ReadAlong.sounds(of: "Mom"), ["M", "o", "m"])
+    func testAWordIsLookedUpWithoutItsPunctuation() {
         XCTAssertEqual(ReadAlong.bare("Dad,"), "dad")
+        XCTAssertEqual(ReadAlong.bare("box!"), "box")
+        XCTAssertEqual(ReadAlong.sentences[0].words, ["I", "see", "a", "cat."])
     }
 
-    func testEverySentenceCanBeSoundedOutAndHasItsPicture() {
+    func testEverySentenceHasItsPicture() {
         for sentence in ReadAlong.sentences {
             XCTAssertNotNil(UIImage(named: "Picture-" + sentence.picture), sentence.text)
-            for word in sentence.words where !ReadAlong.heartWords.contains(ReadAlong.bare(word)) {
-                for sound in ReadAlong.sounds(of: word) {
-                    let known = sound.count == 1 ? Phonics.sounds[Character(sound.lowercased())] != nil : ReadAlong.digraphs[sound.lowercased()] != nil
-                    XCTAssertTrue(known, "\(sound) in \(word)")
-                }
-            }
         }
     }
 }

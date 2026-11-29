@@ -92,6 +92,8 @@ final class ScreenshotTests: XCTestCase {
                 }
             }),
             ("Read", {
+                // Coco reads the sentence first; the tab comes once it's her turn
+                _ = self.app.buttons["Next word"].waitForExistence(timeout: 30)
                 for _ in 0..<3 { self.tap(self.app.buttons["Next word"]) }
             }),
             ("Spell", {

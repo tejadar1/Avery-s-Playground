@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// Read (Read to Coco): she reads a short everyday phrase aloud herself ("I see a cat."), word by word. A bar sits under each word and a little Coco
-/// tab sits under the word she's on; she reads it, then taps or slides the tab on. Dots under the letters are sound
-/// buttons (a dash under two letters that make one sound, like sh), and a heart marks words to know by heart, like
-/// "the". Stuck on a word? Tap it to hear it. At the end the picture is revealed and Bella reads the whole sentence.
+/// Read: Coco reads a short everyday phrase first ("I see a cat."), lighting up each word as she says it. Then it's
+/// the child's turn: she slides Coco's tab along under the words, and each word is read aloud as her finger reaches
+/// it, so even a child who can't read yet is reading along. The picture is a clue the whole time; tap any word to
+/// hear it again. At the end the whole sentence is read and the picture bounces.
 enum ReadAlong {
     struct Sentence: Equatable {
         let text: String
@@ -13,7 +13,7 @@ enum ReadAlong {
     }
 
     /// Everyday phrases built from the first words children learn to read (I, see, like, look, my, go, love...),
-    /// with an easy word or two to sound out, each with a picture to find at the end.
+    /// each with a picture.
     static let sentences = [
         Sentence(text: "I see a cat.", picture: "cat"),
         Sentence(text: "Look at me!", picture: "crocodile"),
@@ -29,27 +29,8 @@ enum ReadAlong {
         Sentence(text: "Good night, moon.", picture: "moon"),
     ]
 
-    /// Words to know by heart: the common ones that don't sound out letter by letter.
-    static let heartWords: Set<String> = ["the", "a", "i", "is", "see", "like", "to", "look", "me", "my", "we", "play", "here",
-                                         "go", "you", "love", "what", "good", "night", "moon", "happy"]
-    /// Two letters that make one sound, and that sound (IPA, recorded as "sound:" lines like the letters').
-    static let digraphs: [String: String] = ["sh": "ʃ", "ch": "tʃ", "th": "θ", "ck": "k", "ll": "l", "ss": "s", "ff": "f", "ng": "ŋ"]
-
     /// The word without its punctuation, lowercased: how it's recorded and looked up.
     static func bare(_ word: String) -> String { word.lowercased().filter(\.isLetter) }
-
-    /// The word split into its sounds: "fish" is f, i, sh.
-    static func sounds(of word: String) -> [String] {
-        var units: [String] = []
-        var rest = Substring(word.filter(\.isLetter))
-        while !rest.isEmpty {
-            let two = String(rest.prefix(2)).lowercased()
-            let take = rest.count >= 2 && digraphs[two] != nil ? 2 : 1
-            units.append(String(rest.prefix(take)))
-            rest = rest.dropFirst(take)
-        }
-        return units
-    }
 }
 
 struct ReadAlongView: View {
@@ -58,11 +39,17 @@ struct ReadAlongView: View {
     @State private var sentence = ReadAlong.sentences[0]
     /// The word she's on; past the last word means she's read it all.
     @State private var at = 0
-    @State private var cheer = "Read it to me! Slide my tab along as you read."
+    /// Coco reads it first, lighting up the word she's reading; then it's the child's turn.
+    @State private var listening = true
+    @State private var reading: Int?
+    /// Where each word sits in the sentence card, so sliding along finds them.
+    @State private var frames: [Int: CGRect] = [:]
+    @State private var reader: Task<Void, Never>?
+    @State private var cheer = ""
     @State private var cheerCount = 0
     @State private var wins = 0
-    /// Taps on each word and each sound button, so the one she touched bounces.
-    @State private var pokes: [String: Int] = [:]
+    /// Taps on each word, so the one she touched bounces.
+    @State private var pokes: [Int: Int] = [:]
 
     private var done: Bool { at >= sentence.words.count }
 
@@ -70,25 +57,11 @@ struct ReadAlongView: View {
         VStack(spacing: 16 * uiScale) {
             CocoSays(text: cheer, hops: cheerCount, cheers: wins)
 
-            // The picture stays a surprise until she's read the sentence
-            ZStack {
-                if done {
-                    Picture(sentence.picture, size: 150 * uiScale * roomy(isWide))
-                        .transition(.scale(scale: 0.3).combined(with: .opacity))
-                } else {
-                    // Its shadow, to guess at
-                    Picture(sentence.picture, size: 150 * uiScale * roomy(isWide))
-                        .colorMultiply(.black)
-                        .opacity(0.12)
-                        .overlay {
-                            Image(systemName: "questionmark")
-                                .font(.system(size: 60 * uiScale, weight: .heavy))
-                                .foregroundStyle(Color.outline.opacity(0.35))
-                        }
-                }
-            }
-            .frame(width: 190 * uiScale * roomy(isWide), height: 170 * uiScale * roomy(isWide))
-            .cartoonCard(.white, cornerRadius: 30 * uiScale)
+            // The picture is a clue to what the words say
+            Picture(sentence.picture, size: 150 * uiScale * roomy(isWide))
+                .boing(wins)
+                .frame(width: 190 * uiScale * roomy(isWide), height: 170 * uiScale * roomy(isWide))
+                .cartoonCard(.white, cornerRadius: 30 * uiScale)
 
             Spacer(minLength: 0)
 
@@ -99,6 +72,9 @@ struct ReadAlongView: View {
             }
             .padding(24 * uiScale)
             .frame(maxWidth: .infinity)
+            .coordinateSpace(.named("sentence"))
+            .contentShape(Rectangle())
+            .gesture(DragGesture(minimumDistance: 8, coordinateSpace: .named("sentence")).onChanged { slide(to: $0.location) })
             .cartoonCard(Color(red: 1.0, green: 0.98, blue: 0.93), cornerRadius: 30 * uiScale)
 
             Spacer(minLength: 0)
@@ -107,55 +83,33 @@ struct ReadAlongView: View {
         .background(Scenery(.library).ignoresSafeArea())
         .celebration(wins)
         .onAppear { start(ReadAlong.sentences[next % ReadAlong.sentences.count]) }
+        .onDisappear { reader?.cancel() }
     }
 
-    /// One word: a heart over a heart word, its letters with a sound button under each sound, its bar, and the tab
-    /// under it when it's her turn on it.
+    /// One word with its bar under it, lit up while Coco reads it, and Coco's tab under it when it's next.
     private func wordView(_ word: String, index: Int) -> some View {
-        let read = index < at, here = index == at
-        let isHeart = ReadAlong.heartWords.contains(ReadAlong.bare(word))
-        let ink = read || here ? Color.outline : Color.outline.opacity(0.35)
-        return VStack(spacing: 4 * uiScale) {
-            Image(systemName: "heart.fill")
-                .font(.system(size: 14 * uiScale))
-                .foregroundStyle(Color(red: 0.95, green: 0.47, blue: 0.6))
-                .opacity(isHeart ? 1 : 0)
-            HStack(alignment: .top, spacing: 0) {
-                ForEach(Array(ReadAlong.sounds(of: word).enumerated()), id: \.offset) { part, sound in
-                    VStack(spacing: 2 * uiScale) {
-                        Text(sound).font(.kid(40)).foregroundStyle(ink)
-                        // Sound buttons: a dot for one letter, a dash for two letters making one sound
-                        if !isHeart {
-                            Capsule()
-                                .fill(ink.opacity(0.6))
-                                .frame(width: sound.count > 1 ? 26 * uiScale : 8 * uiScale, height: 8 * uiScale)
-                                .padding(6 * uiScale)
-                                .contentShape(Rectangle())
-                                .onTapGesture { poke("\(index).\(part)"); sayLetter(sound) }
-                        } else {
-                            Color.clear.frame(height: 20 * uiScale)
-                        }
-                    }
-                    .boing(pokes["\(index).\(part)", default: 0])  // the sound's letters bounce with it
-                }
-                // The full stop or exclamation mark, if any
-                Text(word.filter { !$0.isLetter }).font(.kid(40)).foregroundStyle(ink)
-            }
-            .contentShape(Rectangle())
-            .onTapGesture { poke("\(index)"); help(with: word) }
-            .boing(pokes["\(index)", default: 0])
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(word)
-            .accessibilityAddTraits(.isButton)
-            .accessibilityAction { help(with: word) }
+        let read = index < at, here = index == at && !listening, said = index == reading
+        return VStack(spacing: 6 * uiScale) {
+            Text(word)
+                .font(.kid(44))
+                .foregroundStyle(read || here || said ? Color.outline : Color.outline.opacity(0.4))
+                .padding(.horizontal, 6 * uiScale)
+                .background(RoundedRectangle(cornerRadius: 12 * uiScale).fill(Color(red: 1.0, green: 0.85, blue: 0.4).opacity(said ? 0.8 : 0)))
+                .contentShape(Rectangle())
+                .onTapGesture { pokes[index, default: 0] += 1; help(with: word) }
+                .boing(pokes[index, default: 0])
+                .accessibilityLabel(word)
+                .accessibilityAddTraits(.isButton)
+                .accessibilityAction { help(with: word) }
             // The bar under the word: filled once she's read it
             Capsule()
                 .fill(read ? Color(red: 0.36, green: 0.4, blue: 0.75) : here ? Color(red: 1.0, green: 0.75, blue: 0.3) : Color.outline.opacity(0.12))
                 .frame(height: 10 * uiScale)
-            // Coco's tab under the word she's on: tap it or slide it on
+            // Coco's tab under the word she's on: slide it along, or tap it
             if here { tab } else { tab.hidden() }  // keeps its space; hidden ones aren't buttons, even to VoiceOver
         }
         .fixedSize()
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("sentence")) } action: { frames[index] = $0 }
         .animation(.spring(response: 0.3, dampingFraction: 0.7), value: at)
     }
 
@@ -165,58 +119,78 @@ struct ReadAlongView: View {
             .padding(.vertical, 6 * uiScale)
             .cartoonCard(.white, cornerRadius: 18 * uiScale)
             .onTapGesture(perform: advance)
-            .gesture(DragGesture(minimumDistance: 10).onEnded { drag in if drag.translation.width > 20 { advance() } })
             .accessibilityLabel("Next word")
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { advance() }
     }
 
     private func start(_ new: ReadAlong.Sentence) {
+        reader?.cancel()
         withAnimation(.spring) {
             sentence = new
             at = 0
+            listening = true
+            reading = nil
         }
-        say("Read it to me! Slide my tab along as you read.")
+        reader = Task { await readFirst() }
     }
 
-    /// On to the next word, or, after the last, the end of the sentence.
+    /// Coco reads the sentence word by word, lighting each one up, then hands it over.
+    private func readFirst() async {
+        say("Listen! I'll read it first.")
+        await Speaker.shared.finishSpeaking()
+        for (index, word) in sentence.words.enumerated() {
+            guard !Task.isCancelled else { return }
+            withAnimation(.spring(response: 0.25)) { reading = index }
+            Speaker.shared.say(Speaker.book + ReadAlong.bare(word))
+            await Speaker.shared.finishSpeaking()
+            try? await Task.sleep(for: .seconds(0.25))
+        }
+        guard !Task.isCancelled else { return }
+        withAnimation(.spring) {
+            reading = nil
+            listening = false
+        }
+        say("Your turn! Slide me under the words.")
+    }
+
+    /// Her finger has slid along to the next word: it's read.
+    private func slide(to point: CGPoint) {
+        guard !listening, !done, let word = frames[at] else { return }
+        if point.x >= word.minX - 10, point.y > word.minY - 40, point.y < word.maxY + 40 { advance() }
+    }
+
+    /// The next word is read aloud, and after the last, the whole sentence.
     private func advance() {
-        guard !done else { return }
+        guard !listening, !done else { return }
         Haptics.tap()
-        Sounds.shared.play(.pop)
+        Speaker.shared.say(Speaker.book + ReadAlong.bare(sentence.words[at]))
         withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) { at += 1 }
         if done { finish() }
     }
 
     private func finish() {
         wins += 1
+        Sounds.shared.play(.sparkle)
         let hooray = Hooray.random
-        show("\(sentence.text) \(hooray)")
-        Speaker.shared.say(Speaker.book + sentence.text, then: hooray)
-        Task {
+        reader = Task {
+            await Speaker.shared.finishSpeaking()
+            guard !Task.isCancelled else { return }
+            show("\(sentence.text) \(hooray)")
+            Speaker.shared.say(Speaker.book + sentence.text, then: hooray)
             try? await Task.sleep(for: .seconds(4))
             await Speaker.shared.finishSpeaking()
+            guard !Task.isCancelled else { return }
             next += 1
             start(ReadAlong.sentences[next % ReadAlong.sentences.count])
         }
     }
 
-    /// A word she's stuck on: Bella says it.
+    /// A word she wants to hear again.
     private func help(with word: String) {
         Haptics.tap()
         Speaker.shared.say(Speaker.book + ReadAlong.bare(word))
     }
-
-    private func sayLetter(_ sound: String) {
-        Haptics.tap()
-        if sound.count == 1, let letter = sound.lowercased().first, let phonics = Phonics.sounds[letter] {
-            Speaker.shared.say(phonics.spelled, ipa: phonics.ipa)
-        } else if let ipa = ReadAlong.digraphs[sound.lowercased()] {
-            Speaker.shared.say(sound.lowercased(), ipa: ipa)  // the pair's one sound, like sh
-        }
-    }
-
-    private func poke(_ key: String) { pokes[key, default: 0] += 1 }
 
     private func show(_ text: String) {
         withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) { cheer = text }

@@ -1036,6 +1036,7 @@ Lion
 Listen
 Listen again!
 Listen!
+Listen! I'll read it first.
 Listen! Which one is it?
 Little Red Riding Hood
 Little Red Riding Hood went to visit her grandma.
@@ -1305,7 +1306,6 @@ ROAR! It's a baby Triceratops! Hello, little dino!
 Rainbow
 Ramp
 Read it
-Read it to me! Slide my tab along as you read.
 Ready for school! Have a great day!
 Ready, set, snap!
 Red
@@ -1880,6 +1880,7 @@ Your ice cream fell on the floor! How would you feel?
 Your plan goes here
 Your stickers go here
 Your turn!
+Your turn! Slide me under the words.
 Yum yum, breakfast!
 Z
 Zebra
@@ -3416,7 +3417,6 @@ cat and star!
 cat and sun!
 cat and tree!
 caterpillar
-ch
 chair
 chair1
 chalkhouse
@@ -3426,7 +3426,6 @@ cheese
 chick
 chocolate chip
 choresOrder
-ck
 climbed
 clock
 clothes
@@ -4041,7 +4040,6 @@ fair
 fall
 farm
 farm,
-ff
 fff
 fire
 firetruck
@@ -4143,7 +4141,6 @@ gingerbread
 girl
 globe
 go
-good
 goodbye
 gown
 grandma
@@ -4212,7 +4209,6 @@ heart and sun!
 heart and tree!
 heels
 hen
-here
 high,
 horse
 hot
@@ -4283,10 +4279,7 @@ like
 lion
 lit
 living
-ll
 lll
-look
-love
 loved
 ly
 ly,
@@ -4296,7 +4289,6 @@ mango
 marisol
 mazeLevel
 mazeUnlocked
-me
 mer
 milk
 mmm
@@ -4338,8 +4330,6 @@ n
 necklace
 nest
 next to the box
-ng
-night
 night sky
 nnn
 none
@@ -4393,7 +4383,6 @@ pillow
 pizza
 plant
 plantain
-play
 polish
 present
 puh
@@ -4401,7 +4390,6 @@ purple
 purse
 q
 queen
-questionmark
 r
 rabbit
 rain
@@ -4435,9 +4423,8 @@ scared
 school
 scissors
 sea
-see
 seed
-sh
+sentence
 shaker
 shampoo
 sheep
@@ -4537,14 +4524,12 @@ sound:tə
 sound:təl
 sound:tɚ
 sound:tɝ
-sound:tʃ
 sound:v
 sound:və
 sound:w
 sound:z
 sound:zi
 sound:æ
-sound:ŋ
 sound:ɑ
 sound:ɑk
 sound:ɚ
@@ -4556,10 +4541,8 @@ sound:ɹ
 sound:ɹeɪn
 sound:ɹi
 sound:ɹæ
-sound:ʃ
 sound:ʌ
 sound:ʌm
-sound:θ
 sparkle
 sparkles
 spatula
@@ -4572,7 +4555,6 @@ spout
 spout.
 sprinkle
 sprout
-ss
 sss
 star
 star and apple!
@@ -4653,12 +4635,10 @@ tadpole
 teddy
 tennis
 ter
-th
 the
 through
 tiger
 tle
-to
 to find
 toilet
 toothbrush
@@ -4702,7 +4682,6 @@ turtle
 tutu
 twin
 two
-tʃ
 u
 uh
 umbrella
@@ -4723,7 +4702,6 @@ watch me
 water
 wateringcan
 waveform
-we
 web
 went
 whale
