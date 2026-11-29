@@ -669,7 +669,6 @@ He climbed down fast and took the hen home to his mom.
 He did it again. Everyone came running. No wolf!
 He jumped up and ran away! Run, run, as fast as you can!
 He planted the beans, and they grew up into the sky overnight!
-Hear it again
 Hear the sound again
 Hear the word
 Hearts
@@ -810,7 +809,6 @@ Hee hee, that one feels silly!
 Hee hee, that one feels sleepy!
 Hee hee, that one feels surprised!
 Hee hee, that one feels worried!
-Hee hee, that's a apple!
 Hee hee, that's a balloon!
 Hee hee, that's a bat!
 Hee hee, that's a bear!
@@ -825,7 +823,6 @@ Hee hee, that's a cat!
 Hee hee, that's a chair!
 Hee hee, that's a cup!
 Hee hee, that's a dog!
-Hee hee, that's a egg!
 Hee hee, that's a fox!
 Hee hee, that's a frog!
 Hee hee, that's a hat!
@@ -834,14 +831,11 @@ Hee hee, that's a house!
 Hee hee, that's a moon!
 Hee hee, that's a mouse!
 Hee hee, that's a mud!
-Hee hee, that's a nest!
-Hee hee, that's a octopus!
 Hee hee, that's a pen!
 Hee hee, that's a pig!
 Hee hee, that's a star!
 Hee hee, that's a sun!
 Hee hee, that's a tree!
-Hee hee, that's a umbrella!
 Hee hee, that's a van!
 Hee hee, that's a web!
 Hee hee, that's not the apple!
@@ -1037,7 +1031,6 @@ Listen
 Listen again!
 Listen!
 Listen! I'll read it first.
-Listen! Which one is it?
 Little Red Riding Hood
 Little Red Riding Hood went to visit her grandma.
 Locked
@@ -1858,7 +1851,6 @@ You played Twinkle Twinkle! Holy guacamole, what a song!
 You played Wheels on the Bus! Holy guacamole, what a song!
 You played all day, and now it's night.
 You played all day, and now it's night. How would you feel?
-You put the sounds together!
 You shared your snack with a friend.
 You shared your snack with a friend. How would you feel?
 You spun 1! Hop 1 square.
@@ -3028,7 +3020,6 @@ book:my
 book:nap
 book:needs
 book:nest
-book:nest!
 book:nest! You spelled it!
 book:net
 book:new
@@ -3223,7 +3214,6 @@ book:twinkle!
 book:two
 book:two!
 book:umbrella
-book:umbrella!
 book:under
 book:unicorn
 book:up

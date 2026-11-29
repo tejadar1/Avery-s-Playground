@@ -103,7 +103,7 @@ lines.update(f"book:{w}{end}" for w in re.findall(r'ReadingWord\(text: "(\w+)"',
 
 # Rhyme Time: Coco asks, Bella says the answer
 rhyme = src["RhymeView.swift"]
-groups = [re.findall(r'text: "(\w+)"', g) for g in re.findall(r'\[(\.init\(text: [^\]]+)\]', rhyme.split("static let starts")[0])]
+groups = [re.findall(r'text: "(\w+)"', g) for g in re.findall(r'\[(\.init\(text: [^\]]+)\]', rhyme)]
 for group in groups:
     for a in group:
         lines.add(f"Which one rhymes with {a}?")

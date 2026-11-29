@@ -1,10 +1,8 @@
 import SwiftUI
 
-/// Hearing the sounds in words, the strongest early step toward reading: which picture rhymes with "cat"?
-/// Which one starts with /s/? The two kinds take turns, with three pictures to pick from.
+/// Rhyme Time: hearing the sounds in words, the strongest early step toward reading. Which picture rhymes with "cat"?
+/// Three pictures to pick from. (Which one starts with /s/ is Sound Spy.)
 struct RhymeRound: Equatable {
-    enum Kind { case rhyme, firstSound }
-
     /// Words that rhyme, in groups.
     static let rhymes: [[ReadingWord]] = [
         [.init(text: "cat", picture: "cat"), .init(text: "bat", picture: "bat"), .init(text: "hat", picture: "tophat")],
@@ -19,46 +17,26 @@ struct RhymeRound: Equatable {
         [.init(text: "moon", picture: "moon"), .init(text: "balloon", picture: "balloon")],
     ]
 
-    /// Words for first sounds, each starting with a sound in Phonics.sounds.
-    static let starts: [ReadingWord] = [
-        .init(text: "sun", picture: "sun"), .init(text: "apple", picture: "apple"), .init(text: "tree", picture: "tree"),
-        .init(text: "pig", picture: "pig"), .init(text: "nest", picture: "nest"), .init(text: "moon", picture: "moon"),
-        .init(text: "dog", picture: "dog"), .init(text: "octopus", picture: "octopus"), .init(text: "cat", picture: "cat"),
-        .init(text: "egg", picture: "egg"), .init(text: "umbrella", picture: "umbrella"), .init(text: "hen", picture: "hen"),
-        .init(text: "bus", picture: "bus"), .init(text: "fox", picture: "fox"), .init(text: "van", picture: "van"),
-        .init(text: "web", picture: "web"),
-    ]
-
-    let kind: Kind
-    /// The word to rhyme with; for first sounds, a word whose first letter is the sound to find.
+    /// The word to rhyme with.
     let target: ReadingWord
     let answer: ReadingWord
     let choices: [ReadingWord]
 
-    var sound: (ipa: String, spelled: String) { Phonics.sounds[target.text.first!]! }
-
-    var question: String { kind == .rhyme ? "Which one rhymes with \(target.text)?" : "Which one starts with" }
+    var question: String { "Which one rhymes with \(target.text)?" }
 
     /// Said once she finds it, in Bella's voice.
-    var solution: String { kind == .rhyme ? "\(target.text) and \(answer.text) rhyme!" : "\(answer.text)!" }
+    var solution: String { "\(target.text) and \(answer.text) rhyme!" }
 
-    static func random(_ kind: Kind) -> RhymeRound {
-        switch kind {
-        case .rhyme:
-            let group = rhymes.randomElement()!.shuffled()
-            let others = rhymes.filter { !$0.contains(group[0]) }.shuffled().prefix(2).map { $0.randomElement()! }
-            return RhymeRound(kind: kind, target: group[0], answer: group[1], choices: ([group[1]] + others).shuffled())
-        case .firstSound:
-            let answer = starts.randomElement()!
-            let others = starts.filter { $0.text.first != answer.text.first }.shuffled().prefix(2)
-            return RhymeRound(kind: kind, target: answer, answer: answer, choices: ([answer] + others).shuffled())
-        }
+    static func random() -> RhymeRound {
+        let group = rhymes.randomElement()!.shuffled()
+        let others = rhymes.filter { !$0.contains(group[0]) }.shuffled().prefix(2).map { $0.randomElement()! }
+        return RhymeRound(target: group[0], answer: group[1], choices: ([group[1]] + others).shuffled())
     }
 }
 
 struct RhymeView: View {
     @Environment(\.isWide) private var isWide
-    @State private var round = RhymeRound.random(.rhyme)
+    @State private var round = RhymeRound.random()
     @State private var wrongPick: ReadingWord?
     @State private var shakes = 0
     @State private var isSolved = false
@@ -79,15 +57,11 @@ struct RhymeView: View {
             .foregroundStyle(Color.outline)
             .contentTransition(.numericText())
 
-            // What to listen for: the picture to rhyme with, or the letter whose sound starts the word. Tap to hear it again.
+            // The picture to rhyme with. Tap to hear it again.
             Button(action: ask) {
                 VStack(spacing: 6 * uiScale) {
-                    if round.kind == .rhyme {
-                        Picture(round.target.picture, size: 120 * uiScale * roomy(isWide))
-                        Text(round.target.text).font(.kid(36))
-                    } else {
-                        Text(String(round.target.text.first!)).font(.kid(110))
-                    }
+                    Picture(round.target.picture, size: 120 * uiScale * roomy(isWide))
+                    Text(round.target.text).font(.kid(36))
                     Label("Listen", systemImage: "speaker.wave.2.fill").font(.kid(18)).foregroundStyle(Color.outline.opacity(0.6))
                 }
                 .foregroundStyle(Color.outline)
@@ -95,7 +69,7 @@ struct RhymeView: View {
                 .cartoonCard(Color(red: 1.0, green: 0.95, blue: 0.75))
             }
             .buttonStyle(SquishyButtonStyle())
-            .accessibilityLabel(round.kind == .rhyme ? "Rhymes with \(round.target.text)" : "Starts with \(round.target.text.first!)")
+            .accessibilityLabel("Rhymes with \(round.target.text)")
 
             Spacer()
 
@@ -121,17 +95,10 @@ struct RhymeView: View {
         .onAppear(perform: ask)
     }
 
-    /// Coco asks; for first sounds, Bella says the sound after.
     private func ask() {
-        withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) {
-            cheer = round.kind == .rhyme ? round.question : "Which one starts with \(round.sound.spelled)?"
-        }
+        withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) { cheer = round.question }
         cheerCount += 1
-        if round.kind == .rhyme {
-            Speaker.shared.say(round.question)
-        } else {
-            Speaker.shared.say(round.question, then: "sound:" + round.sound.ipa)
-        }
+        Speaker.shared.say(round.question)
     }
 
     private func pick(_ choice: ReadingWord) {
@@ -148,9 +115,8 @@ struct RhymeView: View {
             Speaker.shared.say(Speaker.book + round.solution, then: hooray)
             Task {
                 try? await Task.sleep(for: .seconds(2.5))
-                // Rhymes and first sounds take turns
                 withAnimation(.spring) {
-                    round = .random(round.kind == .rhyme ? .firstSound : .rhyme)
+                    round = .random()
                     isSolved = false
                     wrongPick = nil
                 }

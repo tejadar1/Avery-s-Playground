@@ -1,8 +1,7 @@
 import SwiftUI
 
-/// Clap It: hearing the parts of words, the step before hearing single sounds. Two kinds of rounds take turns:
-/// clap the beats in a word, each lighting up as she claps (ba-na-na is three claps), and put sounds together
-/// (c… a… t is cat).
+/// Clap It: hearing the parts of words, the step before hearing single sounds. Clap the beats in a word, each lighting
+/// up as she claps (ba-na-na is three claps). (Putting single sounds together, c… a… t, is in Read now.)
 enum ClapIt {
     struct Word: Equatable {
         let text: String
@@ -43,23 +42,18 @@ enum ClapIt {
 
 struct ClapView: View {
     @Environment(\.isWide) private var isWide
-    @State private var blending = false
     @State private var word = Practice.pick(ClapIt.words, key: { "clap:" + $0.text })!
     /// Beats clapped so far: each clap lights the next one.
     @State private var claps = 0
     @State private var solved = false
-    @State private var blendWord = Phonics.words.randomElement()!
-    @State private var choices: [ReadingWord] = []
-    @State private var wrongPick: ReadingWord?
-    @State private var shakes = 0
     @State private var cheer = ""
     @State private var cheerCount = 0
     @State private var wins = 0
 
     var body: some View {
         VStack(spacing: 16 * uiScale) {
-            CocoSays(text: cheer, hops: cheerCount, cheers: wins, oops: shakes)
-            if blending { blendRound } else { clapRound }
+            CocoSays(text: cheer, hops: cheerCount, cheers: wins)
+            clapRound
         }
         .padding([.horizontal, .bottom])
         .background(Scenery(.classroom).ignoresSafeArea())
@@ -120,7 +114,6 @@ struct ClapView: View {
 
     private func startClap() {
         withAnimation(.spring) {
-            blending = false
             claps = 0
             solved = false
         }
@@ -143,107 +136,8 @@ struct ClapView: View {
             Haptics.success()
             Speaker.shared.say(Speaker.book + word.text, then: hooray)
             try? await Task.sleep(for: .seconds(3))
-            startBlend()
-        }
-    }
-
-    // MARK: Put sounds together
-
-    private var blendRound: some View {
-        VStack(spacing: 18 * uiScale) {
-            Button(action: sayTheSounds) {
-                Label("Hear it again", systemImage: "speaker.wave.2.fill")
-                    .font(.kid(22))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 20 * uiScale)
-                    .frame(height: 54 * uiScale)
-                    .cartoonCard(Color(red: 0.36, green: 0.61, blue: 0.84), cornerRadius: 27 * uiScale)
-            }
-            .buttonStyle(SquishyButtonStyle())
-
-            GeometryReader { geo in
-                let gap = 16 * uiScale
-                let fit = CardGrid.fit(count: choices.count, in: geo.size, gap: gap, aspect: 1)
-                HStack(spacing: gap) {
-                    ForEach(choices, id: \.text) { choice in
-                        Button { pick(choice) } label: {
-                            VStack(spacing: 0) {
-                                Picture(choice.picture, size: min(fit.width, geo.size.height) * 0.7)
-                                if solved && choice == blendWord {
-                                    Text(choice.text).font(.kid(28)).foregroundStyle(Color.outline).transition(.scale)
-                                }
-                            }
-                            .frame(width: min(fit.width, geo.size.height), height: min(fit.width, geo.size.height))
-                            .cartoonCard(solved && choice == blendWord ? Color(red: 0.75, green: 0.92, blue: 0.7) : .white)
-                            .opacity(solved && choice != blendWord ? 0.35 : 1)
-                        }
-                        .buttonStyle(SquishyButtonStyle())
-                        .phaseAnimator([CGFloat(0), -14, 14, 0], trigger: shakes) { content, x in
-                            content.offset(x: choice == wrongPick ? x : 0)
-                        } animation: { _ in .linear(duration: 0.08) }
-                        .accessibilityLabel(choice.text)
-                    }
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-            }
-        }
-    }
-
-    private func startBlend() {
-        blendWord = Practice.pick(Phonics.words, key: { "blend:" + $0.text })!
-        withAnimation(.spring) {
-            blending = true
-            solved = false
-            wrongPick = nil
-            choices = Phonics.choices(for: blendWord)
-        }
-        show("Listen! Which one is it?")
-        Task {
-            Speaker.shared.say("Listen! Which one is it?")
-            await Speaker.shared.finishSpeaking()
-            sayTheSounds()
-        }
-    }
-
-    /// Each sound in the word, one after another, like c… a… t.
-    private func sayTheSounds() {
-        let word = blendWord
-        Task {
-            for letter in word.text {
-                guard blendWord == word, let sound = Phonics.sounds[letter] else { return }
-                Speaker.shared.say(sound.spelled, ipa: sound.ipa)
-                await Speaker.shared.finishSpeaking()
-                try? await Task.sleep(for: .seconds(0.35))
-            }
-        }
-    }
-
-    private func pick(_ choice: ReadingWord) {
-        guard !solved else { return }
-        if choice == blendWord {
-            Practice.got("blend:" + blendWord.text)
-            wins += 1
-            Haptics.success()
-            withAnimation(.spring) { solved = true }
-            let hooray = Hooray.random
-            show("\(blendWord.text.capitalized)! You put the sounds together! \(hooray)")
-            Speaker.shared.say(Speaker.book + blendWord.text, then: "You put the sounds together!", hooray)
-            Task {
-                try? await Task.sleep(for: .seconds(3.5))
-                word = Practice.pick(ClapIt.words.filter { $0 != word }, key: { "clap:" + $0.text })!
-                startClap()
-            }
-        } else {
-            Practice.missed("blend:" + blendWord.text)
-            Haptics.tap()
-            wrongPick = choice
-            shakes += 1
-            show("Hee hee, that's \(choice.text)! Listen again!")
-            Task {
-                Speaker.shared.say(Speaker.book + choice.text, then: "Listen again!")
-                await Speaker.shared.finishSpeaking()
-                sayTheSounds()
-            }
+            word = Practice.pick(ClapIt.words.filter { $0 != word }, key: { "clap:" + $0.text })!
+            startClap()
         }
     }
 
