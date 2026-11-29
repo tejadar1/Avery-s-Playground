@@ -1,4 +1,1 @@
-- Read works for children who can't read yet: Coco reads the sentence first and lights up each word. Then the child slides a finger under the words like a reading pointer: the bar fills under the finger and each word is sounded out as it goes (c... a... t... cat!) so she can say it along. The picture is shown the whole time as a clue.
-- Rhyme Time is only about rhymes now ("which one starts with..." is Sound Spy's job), and Clap It is only about clapping the beats in a word.
-- Coco's speech bubble never cuts off her words with "..." (it did in Read on iPhone).
-- The empty spots in Life Cycles are easier to see.
+- Read: the words are a little smaller on iPhone, so a short sentence like "I see a cat." fits on one line.
