@@ -254,6 +254,7 @@ final class ScreenshotTests: XCTestCase {
 
         // Which home-screen choice each game is under (Activity.section in the app).
         let learn = ["Stories", "Read", "Rhyme Time", "What's Next?", "Sort It", "Feelings", "Math", "Español", "ABC", "Trace", "Spell", "1 2 3", "Sound Spy", "Clap It", "Piano", "Balance Scale", "Sink or Float", "Coco Code", "Big to Small", "Life Cycles", "Ramps", "In, On, Under"], teamUp = ["Bingo", "Number Race", "Fruit Picking", "Tic-Tac-Toe", "Memory", "Hide Coco", "I Spy", "Go Fishing", "Day & Night", "Helper"]
+        var missing: [String] = []
         for (index, game) in games.enumerated() {
             let choice = learn.contains(game.title) ? "Learn" : teamUp.contains(game.title) ? "Team Up" : "Play"
             let section = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", choice)).firstMatch
@@ -271,6 +272,13 @@ final class ScreenshotTests: XCTestCase {
                 tap(section)
                 sleep(1)
                 for _ in 0..<14 where !tile.waitForExistence(timeout: 1) { app.swipeUp() }
+            }
+            // Still not there: a picture of what's on screen instead, and on to the next game
+            guard tile.exists else {
+                try snap("zz-missing \(game.title)", device, dir)
+                missing.append(game.title)
+                goHome()
+                continue
             }
             tap(tile)
             // A tap can be missed (the Stories tile once didn't open on iPad): tap again if the game isn't showing.
@@ -309,6 +317,7 @@ final class ScreenshotTests: XCTestCase {
             }
             goHome()
         }
+        XCTAssertTrue(missing.isEmpty, "Couldn't find the tiles for \(missing); see the zz-missing screenshots")
 
         // By now the games have earned some stickers. On a phone the tile is below the others, and the grid only
         // makes tiles as they come into view.
