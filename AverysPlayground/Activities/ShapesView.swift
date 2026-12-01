@@ -23,7 +23,7 @@ enum Shapes {
     static let sets: [[Kind]] = [[.circle, .square, .triangle, .star, .heart], [.oval, .rectangle, .diamond, .hexagon, .moon]]
 
     /// Close enough to a hole's middle to drop in, as a share of the tray's width. Generous for little fingers.
-    static func near(_ a: CGPoint, _ b: CGPoint, width: CGFloat) -> Bool { hypot(a.x - b.x, a.y - b.y) < width * 0.09 }
+    static func near(_ a: CGPoint, _ b: CGPoint, width: CGFloat) -> Bool { hypot(a.x - b.x, a.y - b.y) < width * 0.1 }  // holes are a fifth of the width apart
 }
 
 /// A shape's outline, drawn in a square.

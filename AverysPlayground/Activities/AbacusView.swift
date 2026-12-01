@@ -66,14 +66,18 @@ struct AbacusView: View {
 
     /// A wooden frame with one rod: the five bead above the bar, four one beads below, and the number it makes beside it.
     private func rod(in size: CGSize) -> some View {
-        let h = min(size.height, size.width * 1.1), w = h * 0.55
+        // On a tall phone the number goes under the frame; on a wider screen, beside it. The frame is 0.55 of its height
+        // wide; beside it, the number card and the gap make the whole 1.18 of its height.
+        let tall = size.height > size.width * 1.3
+        let h = tall ? min(size.height * 0.66, size.width * 0.8 / 0.55) : min(size.height, size.width / 1.25), w = h * 0.55
+        let card = tall ? min(w * 0.9, size.height * 0.17) : w * 0.9
         let bead = CGSize(width: w * 0.8, height: h * 0.11)
         let top = h * 0.06, bar = h * 0.3, bottom = h * 0.94
         let fiveY = five ? bar - bead.height / 2 - h * 0.02 : top + bead.height / 2
         let oneY = { (i: Int) -> CGFloat in
             i < ones ? bar + h * 0.02 + bead.height * (CGFloat(i) + 0.5) : bottom - bead.height * (CGFloat(3 - i) + 0.5)
         }
-        return HStack(spacing: w * 0.25) {
+        return (tall ? AnyLayout(VStackLayout(spacing: size.height * 0.03)) : AnyLayout(HStackLayout(spacing: w * 0.25))) {
             ZStack(alignment: .topLeading) {
                 // The frame and the rod
                 RoundedRectangle(cornerRadius: w * 0.12)
@@ -104,17 +108,23 @@ struct AbacusView: View {
                 }
             }
             .frame(width: w, height: h)
-            // The number it makes, and the one to make
+            // The number it makes, the one to make, and how
             VStack(spacing: 8 * uiScale) {
                 Text("\(Abacus.value(five: five, ones: ones))")
                     .font(.kid(90))
                     .foregroundStyle(Color.outline)
                     .contentTransition(.numericText())
-                    .frame(width: w * 0.9, height: w * 0.9)
+                    .frame(width: card, height: card)
                     .cartoonCard(solved ? Color(red: 0.75, green: 0.92, blue: 0.7) : .white)
                 Text("Make \(target)")
                     .font(.kid(24))
                     .foregroundStyle(Color.outline.opacity(0.7))
+                // The recipe, for a child who doesn't know it yet: 7 is the five bead and two one beads
+                HStack(spacing: 4 * uiScale) {
+                    if target >= 5 { beadView(fiveColor, size: CGSize(width: card * 0.27, height: card * 0.12)) }
+                    ForEach(0..<target % 5, id: \.self) { _ in beadView(oneColor, size: CGSize(width: card * 0.27, height: card * 0.12)) }
+                }
+                .accessibilityHidden(true)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -150,40 +160,49 @@ struct AbacusView: View {
 
     // MARK: Make 10
 
-    /// Two rows of five: the beads it starts with, then the ones she adds in another color, until it's full.
+    /// Two rows of five: the beads it starts with, then the ones she adds in another color, until it's full. The
+    /// count so far sits under it.
     private func tenFrame(in size: CGSize) -> some View {
-        let cell = min(size.width / 5.6, size.height / 3)
-        return VStack(spacing: cell * 0.12) {
-            ForEach(0..<2, id: \.self) { row in
-                HStack(spacing: cell * 0.12) {
-                    ForEach(0..<5, id: \.self) { column in
-                        let spot = row * 5 + column
-                        ZStack {
-                            RoundedRectangle(cornerRadius: cell * 0.18).fill(.white)
-                            RoundedRectangle(cornerRadius: cell * 0.18).strokeBorder(Color.outline, lineWidth: 3)
-                            if spot < filled {
-                                Circle()
-                                    .fill(spot < start ? oneColor.0 : Color(red: 0.55, green: 0.8, blue: 0.45))
-                                    .overlay(Circle().strokeBorder(Color.outline, lineWidth: 3))
-                                    .padding(cell * 0.14)
-                                    .transition(.scale.combined(with: .opacity))
+        let cell = min(size.width / 6.2, size.height / 4.4)  // five cells, their gaps and padding; two rows and the count
+        return VStack(spacing: cell * 0.2) {
+            VStack(spacing: cell * 0.12) {
+                ForEach(0..<2, id: \.self) { row in
+                    HStack(spacing: cell * 0.12) {
+                        ForEach(0..<5, id: \.self) { column in
+                            let spot = row * 5 + column
+                            ZStack {
+                                RoundedRectangle(cornerRadius: cell * 0.18).fill(.white)
+                                RoundedRectangle(cornerRadius: cell * 0.18).strokeBorder(Color.outline, lineWidth: 3)
+                                if spot < filled {
+                                    Circle()
+                                        .fill(spot < start ? oneColor.0 : Color(red: 0.55, green: 0.8, blue: 0.45))
+                                        .overlay(Circle().strokeBorder(Color.outline, lineWidth: 3))
+                                        .padding(cell * 0.14)
+                                        .transition(.scale.combined(with: .opacity))
+                                }
                             }
+                            .frame(width: cell, height: cell)
+                            .contentShape(Rectangle())
+                            .onTapGesture(perform: fill)
                         }
-                        .frame(width: cell, height: cell)
-                        .contentShape(Rectangle())
-                        .onTapGesture(perform: fill)
                     }
                 }
             }
+            .padding(cell * 0.18)
+            .cartoonCard(Color(red: 1.0, green: 0.93, blue: 0.75))
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(filled) of 10")
+            .accessibilityAddTraits(.isButton)
+            .accessibilityIdentifier("Ten frame")
+            .accessibilityAction { fill() }
+            // Counting on, out loud and here
+            Text("\(filled)")
+                .font(.kid(60))
+                .foregroundStyle(Color.outline)
+                .contentTransition(.numericText())
+                .accessibilityHidden(true)
         }
-        .padding(cell * 0.18)
-        .cartoonCard(Color(red: 1.0, green: 0.93, blue: 0.75))
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(filled) of 10")
-        .accessibilityAddTraits(.isButton)
-        .accessibilityIdentifier("Ten frame")
-        .accessibilityAction { fill() }
     }
 
     /// Adds the next bead, counting on.
