@@ -113,6 +113,9 @@ struct CarWashView: View {
     @Environment(\.isWide) private var isWide
     /// Whose turn it is, in Vehicle.allCases.
     @State private var turn = 0
+    /// Ticks every few seconds to bounce the tool to use next. A bounce that never stopped kept the screen from ever
+    /// settling (and stalled the screenshot test).
+    @State private var nudges = 0
     @State private var wash = Wash(Vehicle.allCases[0])
     @State private var tool = WashTool.sponge
     @State private var toolTip: CGPoint?
@@ -157,6 +160,12 @@ struct CarWashView: View {
         .background(Scenery(.outdoors).ignoresSafeArea())
         .celebration(wins)
         .onDisappear { Sounds.shared.stop() }
+        .task {
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(2.5))
+                nudges += 1
+            }
+        }
     }
 
     /// Three big tools with their names. The one to use next bounces, so it's easy to see what to press.
@@ -172,9 +181,9 @@ struct CarWashView: View {
                     }
                     .frame(width: 84 * uiScale, height: 84 * uiScale)
                     .cartoonCard(item == tool ? Color(red: 1.0, green: 0.85, blue: 0.4) : .white, cornerRadius: 22 * uiScale)
-                    .phaseAnimator([CGFloat(0), -8]) { content, lift in
+                    .phaseAnimator([CGFloat(0), -10, 0], trigger: nudges) { content, lift in
                         content.offset(y: item == wash.nextTool && item != tool ? lift : 0)
-                    } animation: { _ in .easeInOut(duration: 0.35) }
+                    } animation: { _ in .easeInOut(duration: 0.2) }
                 }
                 .buttonStyle(SquishyButtonStyle())
                 .accessibilityLabel(item.rawValue)

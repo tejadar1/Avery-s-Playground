@@ -274,6 +274,12 @@ final class ScreenshotTests: XCTestCase {
             let section = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", choice)).firstMatch
             // Back home first if the last game didn't let go (it happened once on a sideways iPad)
             for _ in 0..<2 where !section.waitForExistence(timeout: 3) { goHome() }
+            // A game that won't let go (Car Wash and Ramps have stuck here): start the app again and carry on
+            if !section.exists {
+                app.terminate()
+                app.launch()
+                _ = section.waitForExistence(timeout: 20)
+            }
             tap(section)
             sleep(1)
             let tile = button(game.title)
