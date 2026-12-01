@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Light to Dark: five tiles of blue, lightest to darkest -->
+<rect x="8" y="76" width="36" height="56" rx="9" fill="#DCE7F8" stroke="#4A2C2A" stroke-width="4.5"/>
+<rect x="15" y="83" width="12" height="4" rx="2" fill="#fff" opacity=".5"/>
+<rect x="46" y="58" width="36" height="56" rx="9" fill="#B2C8EF" stroke="#4A2C2A" stroke-width="4.5"/>
+<rect x="53" y="65" width="12" height="4" rx="2" fill="#fff" opacity=".5"/>
+<rect x="84" y="50" width="36" height="56" rx="9" fill="#86A7E3" stroke="#4A2C2A" stroke-width="4.5"/>
+<rect x="91" y="57" width="12" height="4" rx="2" fill="#fff" opacity=".5"/>
+<rect x="122" y="58" width="36" height="56" rx="9" fill="#5A86D6" stroke="#4A2C2A" stroke-width="4.5"/>
+<rect x="129" y="65" width="12" height="4" rx="2" fill="#fff" opacity=".5"/>
+<rect x="160" y="76" width="36" height="56" rx="9" fill="#2F61CC" stroke="#4A2C2A" stroke-width="4.5"/>
+<rect x="167" y="83" width="12" height="4" rx="2" fill="#fff" opacity=".5"/>
+<circle cx="26" cy="160" r="9" fill="#F2F6FD" stroke="#4A2C2A" stroke-width="3.5"/>
+<circle cx="174" cy="160" r="9" fill="#2F61CC" stroke="#4A2C2A" stroke-width="3.5"/>
+<path d="M44 160 H150" stroke="#4A2C2A" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
+<path d="M146 152 l10 8 l-10 8" fill="none" stroke="#4A2C2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

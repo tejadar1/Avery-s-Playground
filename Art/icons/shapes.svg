@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Shapes: a wooden tray with shaped holes, a circle in its hole and a triangle lifted out -->
+<rect x="12" y="70" width="176" height="110" rx="20" fill="#DDAE78"/>
+<rect x="12" y="130" width="176" height="50" rx="20" fill="#C28C59"/>
+<rect x="12" y="70" width="176" height="110" rx="20" fill="none" stroke="#4A2C2A" stroke-width="5"/>
+<circle cx="56" cy="125" r="30" fill="#F78C73" stroke="#4A2C2A" stroke-width="5"/>
+<path d="M30 132 a30 30 0 0 0 52 0 Z" fill="#DB6654"/>
+<circle cx="56" cy="125" r="30" fill="none" stroke="#4A2C2A" stroke-width="5"/>
+<circle cx="56" cy="125" r="7" fill="#DDAE78" stroke="#4A2C2A" stroke-width="3.5"/>
+<polygon points="142.0,93.0 150.2,113.7 172.4,115.1 155.3,129.3 160.8,150.9 142.0,139.0 123.2,150.9 128.7,129.3 111.6,115.1 133.8,113.7" fill="#7F5333" stroke="#4A2C2A" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="100,8 146,72 54,72" fill="#9AD172" stroke="#4A2C2A" stroke-width="5" stroke-linejoin="round" transform="rotate(-12 100 50)"/>
+<polygon points="78,58 122,58 146,72 54,72" fill="#78AD55" transform="rotate(-12 100 50)"/>
+<polygon points="100,8 146,72 54,72" fill="none" stroke="#4A2C2A" stroke-width="5" stroke-linejoin="round" transform="rotate(-12 100 50)"/>
+<circle cx="100" cy="50" r="7" fill="#DDAE78" stroke="#4A2C2A" stroke-width="3.5" transform="rotate(-12 100 50)"/>
+</svg>

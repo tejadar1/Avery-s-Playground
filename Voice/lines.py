@@ -213,6 +213,18 @@ for toy in toys:
         lines.update({f"Put the {toy} {place}.", f"Yes! The {toy} is {place}!"})
 lines.update(f"Oops, that's {place}! Try again." for place in places)
 lines.update(f"It went all the way to number {n}!" for n in range(1, 7))
+
+# Abacus: make each number on the soroban rod, then Make 10 on the ten-frame (counting on is Bella's numbers)
+for n in range(1, 10):
+    lines.add(f"Make {n}!")
+    lines.add(f"Five and {n - 5} make {n}!" if n > 5 else "Five! The top bead is five!" if n == 5 else f"{n}! You made {n}!")
+    lines.update({f"Here are {n}. Fill it up to 10!", f"{n} and {10 - n} make 10!"})
+# Shapes: Bella names each shape as it's picked up, and Coco cheers when it fits
+for shape in re.search(r"case (circle[^\n]+)", src["ShapesView.swift"]).group(1).split(", "):
+    lines.update({"book:" + shape, f"The {shape} fits! Snap snap!"})
+# Light to Dark: one round per color
+for color in re.findall(r'\("(\w+)", [\d.]+, [\d.]+, [\d.]+\)', src["ShadesView.swift"]):
+    lines.update({f"Find the lightest {color}!", f"Light to dark! Beautiful {color}!"})
 life = src["LifeCycleView.swift"]
 lines.update("book:" + name for name in re.findall(r'name: "(\w+)"', life))
 lines.update("book:" + song for song in re.findall(r'song: "([^"]+)"', life))

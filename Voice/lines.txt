@@ -4,7 +4,20 @@
 -alt
 -over
 -under
+1 and 9 make 10!
+1! You made 1!
+2 and 8 make 10!
+2! You made 2!
+3 and 7 make 10!
+3! You made 3!
+4 and 6 make 10!
+4! You made 4!
 5 and 2
+5 and 5 make 10!
+6 and 4 make 10!
+7 and 3 make 10!
+8 and 2 make 10!
+9 and 1 make 10!
 A
 A Coco!
 A Mochi!
@@ -599,9 +612,20 @@ Find 3 differences!
 Find 5 differences!
 Find 7 differences! Look closely!
 Find the biggest one left!
+Find the lightest blue!
+Find the lightest green!
+Find the lightest orange!
+Find the lightest purple!
+Find the lightest red!
 Fire Truck
 First picture
 Fish
+Five and 1 make 6!
+Five and 2 make 7!
+Five and 3 make 8!
+Five and 4 make 9!
+Five bead
+Five! The top bead is five!
 Fix
 Float
 Floss
@@ -891,6 +915,15 @@ Hee hee, try the other one!
 Hee hee, you're so silly! You did it!
 Help Mochi find her bone! Drag her along the path.
 Help me get my snack! Tap the arrows to plan my walk, then press Go.
+Here are 1. Fill it up to 10!
+Here are 2. Fill it up to 10!
+Here are 3. Fill it up to 10!
+Here are 4. Fill it up to 10!
+Here are 5. Fill it up to 10!
+Here are 6. Fill it up to 10!
+Here are 7. Fill it up to 10!
+Here are 8. Fill it up to 10!
+Here are 9. Fill it up to 10!
 Here comes a big wave. SPLASH! Now the book is all wet!
 Here is my dog.
 Here's a new one! Plan my walk to the snack.
@@ -919,6 +952,8 @@ High heels! So stylish!
 High heels! Wowza bowza!
 Hiya!
 Hiya, Avery!
+Hmm, find a lighter one!
+Hmm, it doesn't fit there. Try another hole!
 Hmm, look again! What's different?
 Hmm, that one's small. Find a bigger one!
 Hmm, what comes first?
@@ -1024,6 +1059,11 @@ Let's wash your hair! Rub on the shampoo.
 Level up! The maze gets bigger!
 Levels
 Light switch
+Light to dark! Beautiful blue!
+Light to dark! Beautiful green!
+Light to dark! Beautiful orange!
+Light to dark! Beautiful purple!
+Light to dark! Beautiful red!
 Lights out
 Lily
 Lion
@@ -1047,6 +1087,15 @@ M
 Ma
 Mac
 Mad. Take a big breath, and blow it out slowly.
+Make 1!
+Make 2!
+Make 3!
+Make 4!
+Make 5!
+Make 6!
+Make 7!
+Make 8!
+Make 9!
 Make your bed
 Marker
 Mary Had a Little Lamb
@@ -1112,6 +1161,7 @@ Nest
 New maze
 New nails
 New pictures
+New shapes! Pick one up and find its hole!
 New sticker!
 Next leaf
 Next picture
@@ -1229,6 +1279,7 @@ Pick another nail!
 Pick easy, medium or hard.
 Pick some purple grapes!
 Pick the sponge and scrub off the mud.
+Pick up a shape and find its hole!
 Picture
 Pictures
 Pigtails
@@ -1266,6 +1317,7 @@ Purse! Holy guacamole, I love it!
 Purse! Ooh la la!
 Purse! So stylish!
 Purse! Wowza bowza!
+Push the beads up to the bar. The top bead is five!
 Put the ball in the box.
 Put the ball next to the box.
 Put the ball on the table.
@@ -1571,6 +1623,7 @@ Tap the teeth with a hole to fix them.
 Tap what's different in the second picture.
 Teal
 Team up with your grown-up against Coco! Slide out two pictures, then drag each one onto the same picture on your card.
+Ten frame
 Ten magic beans! Holy guacamole, you climbed to the clouds!
 Thank you, Bolt! BEEP BOOP, said Bolt. Building is more fun with a friend!
 That color is so pretty!
@@ -1592,23 +1645,33 @@ The basket! Pick any two fruits!
 The best present of all is being together. Merry Christmas! ¡Feliz Navidad!
 The big bad wolf huffed and puffed and blew the straw and stick houses down!
 The boy learned to always tell the truth.
+The circle fits! Snap snap!
 The cow and the horse chased him. You can't catch me, I'm the gingerbread man!
 The crow got here first! Let's try again!
 The crow hops closer!
+The diamond fits! Snap snap!
 The egg is safe and sound! Super Coco did it!
 The elves put on their new clothes and danced. Thank you, thank you!
 The first pig built a house of straw.
 The grasshopper played music all day. Come and play! he said.
+The heart fits! Snap snap!
 The heavy side goes down!
+The hexagon fits! Snap snap!
 The kind ant shared her food. Come inside and get warm!
 The lion was free! Little friends can be big helpers.
 The little mouse chewed and chewed the ropes.
 The little red hen found some wheat.
+The moon fits! Snap snap!
+The oval fits! Snap snap!
 The puppy's ball is stuck on the roof! Fly up and get it!
+The rectangle fits! Snap snap!
 The second pig built a house of sticks.
+The square fits! Snap snap!
+The star fits! Snap snap!
 The table's ready! Let's eat!
 The third pig built a house of bricks.
 The three bears came home! Goldilocks woke up and ran all the way home.
+The triangle fits! Snap snap!
 The wind blows, WHOOSH! The sky flashes, BOOM!
 The wolf ran to grandma's house and hid in her bed.
 Then a real wolf came. Wolf! Wolf! he cried. But nobody came.
@@ -1631,6 +1694,7 @@ Time's up! Hurry, hurry!
 Timer
 Too easy!
 Too far! Whoopsie daisy, boing!
+Too many! Slide one back.
 Tortoise kept going, slow and steady.
 Tortoise won the race! Slow and steady wins.
 Towel
@@ -1823,6 +1887,7 @@ Yo-yo
 You beat the timer! Holy guacamole!
 You can't find your favorite toy.
 You can't find your favorite toy. How would you feel?
+You did it! Every shape is home!
 You did it! Holy guacamole, what a puzzle!
 You did it, you silly goose!
 You found an egg! Something is moving inside! Tap the egg!
@@ -2768,6 +2833,7 @@ book:chick
 book:chick!
 book:chicks
 book:chocolate
+book:circle
 book:clank!
 book:climbed
 book:clothes
@@ -2798,6 +2864,7 @@ book:danced
 book:dangerous!
 book:dark
 book:day
+book:diamond
 book:did
 book:dip
 book:do
@@ -2929,6 +2996,7 @@ book:her
 book:here
 book:hero
 book:herself
+book:hexagon
 book:hi
 book:hid
 book:hiding
@@ -3040,6 +3108,7 @@ book:one!
 book:orange
 book:other
 book:out
+book:oval
 book:over
 book:overnight
 book:page
@@ -3087,6 +3156,7 @@ book:rainbow
 book:ran
 book:read
 book:real
+book:rectangle
 book:red
 book:rice and beans
 book:right
@@ -3141,6 +3211,7 @@ book:sparkle
 book:sparkly
 book:splash!
 book:sprout
+book:square
 book:star
 book:star and car rhyme!
 book:star!
@@ -3201,6 +3272,7 @@ book:traveler
 book:tree
 book:tree and bee rhyme!
 book:tree!
+book:triangle
 book:tried
 book:trophy
 book:truth
@@ -4661,6 +4733,7 @@ traceMode
 traceToward
 traceUnlocked
 trash
+tray
 tree
 tree and apple!
 tree and ball!

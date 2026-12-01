@@ -242,6 +242,20 @@ final class ScreenshotTests: XCTestCase {
                 toy.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
                     .press(forDuration: 0.05, thenDragTo: self.app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.35, dy: 0.72)))
             }),
+            ("Abacus", {
+                // 7 is five and two
+                self.tap(self.button("Five bead"))
+                self.tap(self.button("One bead 2"))
+            }),
+            ("Shapes", {
+                let piece = self.find("Shape circle"), hole = self.find("Hole circle")
+                piece.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                    .press(forDuration: 0.1, thenDragTo: hole.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)))
+            }),
+            ("Light to Dark", {
+                self.tap(self.button("Tile 1 of 5"))
+                self.tap(self.button("Tile 2 of 5"))
+            }),
             ("Super Coco", {
                 let sky = self.find("Super Coco sky")
                 sky.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3))
@@ -253,7 +267,7 @@ final class ScreenshotTests: XCTestCase {
         ]
 
         // Which home-screen choice each game is under (Activity.section in the app).
-        let learn = ["Stories", "Read", "Rhyme Time", "What's Next?", "Sort It", "Feelings", "Math", "Español", "ABC", "Trace", "Spell", "1 2 3", "Sound Spy", "Clap It", "Piano", "Balance Scale", "Sink or Float", "Coco Code", "Big to Small", "Life Cycles", "Ramps", "In, On, Under"], teamUp = ["Bingo", "Number Race", "Fruit Picking", "Tic-Tac-Toe", "Memory", "Hide Coco", "I Spy", "Go Fishing", "Day & Night", "Helper"]
+        let learn = ["Stories", "Read", "Rhyme Time", "What's Next?", "Sort It", "Feelings", "Math", "Español", "ABC", "Trace", "Spell", "1 2 3", "Sound Spy", "Clap It", "Piano", "Balance Scale", "Sink or Float", "Coco Code", "Big to Small", "Life Cycles", "Ramps", "In, On, Under", "Abacus", "Shapes", "Light to Dark"], teamUp = ["Bingo", "Number Race", "Fruit Picking", "Tic-Tac-Toe", "Memory", "Hide Coco", "I Spy", "Go Fishing", "Day & Night", "Helper"]
         var missing: [String] = []
         for (index, game) in games.enumerated() {
             let choice = learn.contains(game.title) ? "Learn" : teamUp.contains(game.title) ? "Team Up" : "Play"
@@ -264,7 +278,7 @@ final class ScreenshotTests: XCTestCase {
             sleep(1)
             let tile = button(game.title)
             // The grid only makes tiles as they come into view: scroll down to the later ones
-            // Learn has 22 tiles, so the last ones can take many swipes
+            // Learn has 25 tiles, so the last ones can take many swipes
             for _ in 0..<14 where !tile.waitForExistence(timeout: 1) { app.swipeUp() }
             // A tap during the trip home can be missed (it was once, on iPad landscape): go home and open the section again.
             for _ in 0..<2 where !tile.waitForExistence(timeout: 3) {

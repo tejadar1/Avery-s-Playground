@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum Activity: String, CaseIterable, Identifiable, Hashable {
-    case nails, hair, dressup, dentist, pet, hop, maze, spot, bake, piano, reading, rhyme, patterns, sorting, feelings, math, spanish, abc, tracing, spelling, counting, sounds, clap, colors, drawing, bingo, race, fruit, tictactoe, memory, hide, ispy, fishing, puzzle, routines, chores, busy, blocks, garden, readalong, carwash, dinodig, scale, sinkfloat, code, tower, lifecycle, ramp, positions, supercoco
+    case nails, hair, dressup, dentist, pet, hop, maze, spot, bake, piano, reading, rhyme, patterns, sorting, feelings, math, spanish, abc, tracing, spelling, counting, sounds, clap, colors, drawing, bingo, race, fruit, tictactoe, memory, hide, ispy, fishing, puzzle, routines, chores, busy, blocks, garden, readalong, carwash, dinodig, scale, sinkfloat, code, tower, lifecycle, ramp, positions, supercoco, abacus, shapes, shades
 
     var id: String { rawValue }
 
@@ -57,6 +57,9 @@ enum Activity: String, CaseIterable, Identifiable, Hashable {
         case .ramp: "Ramps"
         case .positions: "In, On, Under"
         case .supercoco: "Super Coco"
+        case .abacus: "Abacus"
+        case .shapes: "Shapes"
+        case .shades: "Light to Dark"
         }
     }
 
@@ -64,7 +67,7 @@ enum Activity: String, CaseIterable, Identifiable, Hashable {
         switch self {
         // Three choices, simple enough for a three-year-old: the science games learn, the quiet toys play
         case .reading, .readalong, .rhyme, .patterns, .sorting, .feelings, .abc, .tracing, .spelling, .counting, .sounds, .clap, .math, .spanish, .piano,
-             .scale, .sinkfloat, .code, .tower, .lifecycle, .ramp, .positions: .learn
+             .scale, .sinkfloat, .code, .tower, .lifecycle, .ramp, .positions, .abacus, .shapes, .shades: .learn
         case .nails, .hair, .dressup, .dentist, .pet, .hop, .maze, .spot, .bake, .puzzle, .colors, .drawing, .carwash, .dinodig, .supercoco,
              .busy, .blocks, .garden: .play
         // Morning and bedtime routines and chores run with a grown-up, so they live with the grown-up games
@@ -82,7 +85,7 @@ enum Activity: String, CaseIterable, Identifiable, Hashable {
         case .colors, .drawing: .art
         case .bingo, .race, .fruit, .tictactoe, .memory, .hide, .ispy, .fishing, .routines, .chores: .teamUp
         case .patterns, .sorting, .feelings, .math, .spanish, .tracing, .counting: .learn
-        case .scale, .sinkfloat, .code, .tower, .lifecycle, .ramp, .positions: .learn
+        case .scale, .sinkfloat, .code, .tower, .lifecycle, .ramp, .positions, .abacus, .shapes, .shades: .learn
         }
     }
 
@@ -137,6 +140,9 @@ enum Activity: String, CaseIterable, Identifiable, Hashable {
         case .sinkfloat: Color(red: 0.36, green: 0.66, blue: 0.88)
         case .code: Color(red: 0.36, green: 0.4, blue: 0.75)
         case .tower: Color(red: 0.56, green: 0.48, blue: 0.82)
+        case .abacus: Color(red: 0.9, green: 0.45, blue: 0.35)
+        case .shapes: Color(red: 0.36, green: 0.66, blue: 0.5)
+        case .shades: Color(red: 0.35, green: 0.55, blue: 0.85)
         case .lifecycle: Color(red: 0.43, green: 0.71, blue: 0.35)
         case .ramp: Color(red: 0.85, green: 0.57, blue: 0.35)
         case .positions: Color(red: 0.6, green: 0.48, blue: 0.82)
@@ -197,6 +203,9 @@ enum Activity: String, CaseIterable, Identifiable, Hashable {
         case .ramp: RampView()
         case .positions: PositionsView()
         case .supercoco: SuperCocoView()
+        case .abacus: AbacusView()
+        case .shapes: ShapesView()
+        case .shades: ShadesView()
         }
     }
 }
