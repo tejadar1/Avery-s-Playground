@@ -1,5 +1,1 @@
-- Read: the words are a little smaller on iPhone, so a short sentence like "I see a cat." fits on one line.
-- Three new games in Learn, from Japanese and Montessori classrooms:
-- Abacus: a Japanese soroban. The top bead is worth five, so 7 is "five and two". Coco asks for a number and you push the beads up. Later rounds are Make 10: fill the frame up to ten (7 and 3 make 10).
-- Shapes: a wooden shape tray. Pick up a shape to hear its name and drop it into its hole: circle, square, triangle, star and heart, then oval, rectangle, diamond, hexagon and moon.
-- Light to Dark: line up five tiles of one color from the lightest to the darkest, a new color each round.
+- Car Wash: the next tool to use gives a little hop every few seconds instead of bouncing nonstop.
