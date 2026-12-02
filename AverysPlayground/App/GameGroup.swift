@@ -119,6 +119,20 @@ enum NewGames {
         known(defaults).contains(game) == false && PlayCounts.all(defaults)[game, default: 0] == 0
     }
 
+    /// What Coco says on the home screen when new games have come in. Once per batch, so it stays exciting.
+    static let announcement = "Snap snap! There's a new game! Can you find the sparkle?"
+    static let announcedKey = "announcedNewGames"
+
+    /// True once for each batch of new games she can see (not hidden for her age): the first time home opens with them.
+    static func shouldAnnounce(hiding hidden: String, _ defaults: UserDefaults = .standard) -> Bool {
+        let hiddenGames = Ages.hidden(hidden)
+        let new = Set(Activity.allCases.filter { isNew($0, defaults) && !hiddenGames.contains($0) }.map(\.rawValue))
+        let told = Set(defaults.stringArray(forKey: announcedKey) ?? [])
+        guard !new.isSubset(of: told) else { return false }
+        defaults.set(told.union(new).sorted(), forKey: announcedKey)
+        return true
+    }
+
     private static func known(_ defaults: UserDefaults) -> Set<Activity> {
         if let stored = defaults.stringArray(forKey: knownKey) { return Set(stored.compactMap { Activity(rawValue: $0) }) }
         let known = Set(Activity.allCases).subtracting(latest)

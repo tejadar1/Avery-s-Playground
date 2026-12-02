@@ -55,6 +55,13 @@ struct HomeView: View {
                 Music.shared.play(.home)
                 Speaker.shared.noGameOpen()
                 stickers = StickerBook.earned()
+                // New games came in: Coco points them out, once
+                if NewGames.shouldAnnounce(hiding: hiddenGames) {
+                    Task {
+                        try? await Task.sleep(for: .seconds(1.5))
+                        Speaker.shared.sayEvenIfJustClosed(NewGames.announcement)
+                    }
+                }
             }
             .navigationDestination(for: StickerBookPage.self) { _ in
                 StickerBookView()

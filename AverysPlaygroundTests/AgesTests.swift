@@ -82,3 +82,14 @@ final class NewGamesTests: XCTestCase {
         XCTAssertTrue(NewGames.isNew(.shapes, defaults))
     }
 }
+
+final class AnnouncementTests: XCTestCase {
+    func testCocoAnnouncesEachBatchOfNewGamesOnce() {
+        let defaults = UserDefaults(suiteName: "AnnounceTest")!
+        defaults.removePersistentDomain(forName: "AnnounceTest")
+        XCTAssertTrue(NewGames.shouldAnnounce(hiding: "", defaults), "Abacus, Shapes and Light to Dark are new")
+        XCTAssertFalse(NewGames.shouldAnnounce(hiding: "", defaults), "only once")
+        defaults.removePersistentDomain(forName: "AnnounceTest")
+        XCTAssertFalse(NewGames.shouldAnnounce(hiding: "abacus,shapes,shades", defaults), "nothing new she can see")
+    }
+}

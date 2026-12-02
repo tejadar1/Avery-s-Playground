@@ -214,6 +214,8 @@ for toy in toys:
 lines.update(f"Oops, that's {place}! Try again." for place in places)
 lines.update(f"It went all the way to number {n}!" for n in range(1, 7))
 
+# Coco's home-screen line when new games come in (App/GameGroup.swift)
+lines.add(re.search(r'static let announcement = "([^"]+)"', (app / "App" / "GameGroup.swift").read_text()).group(1))
 # Abacus: make each number on the soroban rod, then Make 10 on the ten-frame (counting on is Bella's numbers)
 for n in range(1, 10):
     lines.add(f"Make {n}!")
