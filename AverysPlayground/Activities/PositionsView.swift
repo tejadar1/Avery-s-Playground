@@ -60,7 +60,6 @@ struct PositionsView: View {
                 // A 4:3 room, so the table and box are never stretched
                 let w = min(geo.size.width, geo.size.height * 4 / 3), h = w * 0.75, unit = w
                 ZStack(alignment: .topLeading) {
-                    floor(w: w, h: h)
                     Image("Picture-table").resizable().scaledToFit()
                         .frame(width: Positions.table.width * w, height: Positions.table.height * h)
                         .position(x: Positions.table.midX * w, y: Positions.table.midY * h)
@@ -88,6 +87,9 @@ struct PositionsView: View {
                         .allowsHitTesting(false)
                 }
                 .frame(width: w, height: h)
+                // Behind the room, not in it: the floor runs past the room's sides, and inside the room it made the room
+                // wider and pushed everything to the left
+                .background(alignment: .topLeading) { floor(w: w, h: h) }
                 .coordinateSpace(.named("room"))
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)  // the room's floor is the screen's floor
             }
