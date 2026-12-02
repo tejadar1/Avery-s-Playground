@@ -290,7 +290,7 @@ final class ScreenshotTests: XCTestCase {
                 _ = section.waitForExistence(timeout: 20)
             }
             let group = groups.first { $0.value.contains(game.title) }?.key
-            // The section page, then the game's group page if it has one
+            // The section page, then the game's group (it pops up as a card) if it has one
             let openPage = {
                 self.tap(section)
                 sleep(1)
@@ -301,7 +301,9 @@ final class ScreenshotTests: XCTestCase {
                 sleep(1)
             }
             openPage()
-            let tile = button(game.title)
+            // In a group's pop-up card, look only on the card: "Shapes" would also match the Shapes & Colors tile behind it
+            let tile = group == nil ? button(game.title)
+                : app.descendants(matching: .any)["Group card"].buttons.matching(NSPredicate(format: "label CONTAINS %@", game.title)).firstMatch
             // The grid only makes tiles as they come into view: scroll down to the later ones
             // A page has at most a dozen tiles now, but swipe generously
             for _ in 0..<14 where !tile.waitForExistence(timeout: 1) { app.swipeUp() }

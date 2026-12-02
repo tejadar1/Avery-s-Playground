@@ -1,4 +1,5 @@
 - Car Wash: the next tool to use gives a little hop every few seconds instead of bouncing nonstop.
 - The Big to Small icon fits its tile now (the tower poked up into the tile above), and the Dino Dig, Coloring and Super Coco icons stay inside their frames.
-- Simpler menus: Learn, Play and Team Up each show a short page now, with similar games grouped behind one tile (Letters, Sounds, Numbers, Shapes & Colors, Brain Games, Science, Salon, Pretend, Art, Puzzles & Mazes, Quiet Toys, Board Games, Find & Hide). Learn went from 25 tiles to 11. Every game is still there.
+- Simpler menus: Learn, Play and Team Up each show a short page now, with similar games grouped behind one tile that pops up a card of its games (Letters, Sounds, Numbers, Shapes & Colors, Brain Games, Science, Salon, Pretend, Art, Puzzles & Mazes, Quiet Toys, Board Games, Find & Hide). Learn went from 25 tiles to 11. Every game is still there.
 - For grown-ups: the pencil on the home screen now has Most played, how many times each game has been opened on this iPad, and which ones haven't been tried yet.
+- A "New!" sticker marks games she hasn't played yet that came in an update (Abacus, Shapes and Light to Dark now), on the game, its group and its Learn, Play or Team Up tile. It goes away once she plays it.

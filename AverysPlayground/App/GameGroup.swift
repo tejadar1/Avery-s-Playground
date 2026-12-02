@@ -99,5 +99,29 @@ enum PlayCounts {
         var stored = defaults.dictionary(forKey: key) as? [String: Int] ?? [:]
         stored[game.rawValue, default: 0] += 1
         defaults.set(stored, forKey: key)
+        defaults.set(defaults.integer(forKey: totalKey) + 1, forKey: totalKey)
+    }
+
+    /// Every play adds one, so the menus (watching it with @AppStorage) redraw their New! badges.
+    static let totalKey = "playsTotal"
+}
+
+/// The New! badge: a game that came in an update and hasn't been opened yet. The first time this runs, the games
+/// already in the app count as known, except the ones from the latest update, so only those (and later ones) get it.
+enum NewGames {
+    static let knownKey = "knownGames"
+
+    /// The games the latest update added. Add each new game here when it goes in.
+    static let latest: Set<Activity> = [.abacus, .shapes, .shades]
+
+    static func isNew(_ game: Activity, _ defaults: UserDefaults = .standard) -> Bool {
+        known(defaults).contains(game) == false && PlayCounts.all(defaults)[game, default: 0] == 0
+    }
+
+    private static func known(_ defaults: UserDefaults) -> Set<Activity> {
+        if let stored = defaults.stringArray(forKey: knownKey) { return Set(stored.compactMap { Activity(rawValue: $0) }) }
+        let known = Set(Activity.allCases).subtracting(latest)
+        defaults.set(known.map(\.rawValue).sorted(), forKey: knownKey)
+        return known
     }
 }

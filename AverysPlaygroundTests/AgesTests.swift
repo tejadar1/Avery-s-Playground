@@ -70,3 +70,15 @@ final class GroupTests: XCTestCase {
         XCTAssertEqual(PlayCounts.all(defaults), [.abacus: 2, .shapes: 1])
     }
 }
+
+final class NewGamesTests: XCTestCase {
+    func testOnlyTheLatestGamesAreNewUntilPlayed() {
+        let defaults = UserDefaults(suiteName: "NewGamesTest")!
+        defaults.removePersistentDomain(forName: "NewGamesTest")
+        XCTAssertTrue(NewGames.isNew(.abacus, defaults), "added in the latest update")
+        XCTAssertFalse(NewGames.isNew(.piano, defaults), "she had it already")
+        PlayCounts.add(.abacus, defaults)
+        XCTAssertFalse(NewGames.isNew(.abacus, defaults), "played once: not new any more")
+        XCTAssertTrue(NewGames.isNew(.shapes, defaults))
+    }
+}

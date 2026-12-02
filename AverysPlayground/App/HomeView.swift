@@ -7,9 +7,11 @@ struct HomeView: View {
     @State private var path = NavigationPath()
     @AppStorage(Kid.key) private var kidName = ""
     @AppStorage(Ages.hiddenKey) private var hiddenGames = ""
+    @AppStorage(PlayCounts.totalKey) private var plays = 0  // a game played: the New! badges redraw
     private var name: String { kidName.isEmpty ? "Avery" : kidName }
 
     var body: some View {
+        let _ = plays
         NavigationStack(path: $path) {
             GeometryReader { screen in
             ScrollView {
@@ -62,16 +64,6 @@ struct HomeView: View {
             .navigationDestination(for: HomeSection.self) { section in
                 SectionView(section: section) { path.append($0) }
                     .navigationTitle(section.title)
-                    .navigationBarTitleDisplayMode(.inline)
-                    .onAppear {
-                        Music.shared.play(.home)
-                        Speaker.shared.noGameOpen()
-                    }
-                    .toolbar { ToolbarItem(placement: .topBarTrailing) { MusicButton() } }
-            }
-            .navigationDestination(for: GameGroup.self) { group in
-                GroupView(group: group) { path.append($0) }
-                    .navigationTitle(group.title)
                     .navigationBarTitleDisplayMode(.inline)
                     .onAppear {
                         Music.shared.play(.home)
@@ -183,14 +175,19 @@ private struct TileButton<Label: View>: View {
     }
 }
 
-/// One section's tiles: games and groups of games.
+/// One section's tiles: games and groups of games. A group pops up over the page as a card of its games; tap a game
+/// to play, or anywhere around the card to close it.
 private struct SectionView: View {
     let section: HomeSection
-    let open: (any Hashable) -> Void
+    let open: (Activity) -> Void
     @AppStorage(Ages.hiddenKey) private var hiddenGames = ""
+    @AppStorage(PlayCounts.totalKey) private var plays = 0  // a game played: the New! badges redraw
+    @State private var popped: GameGroup?
     private let columns = [GridItem(.adaptive(minimum: 150 * uiScale), spacing: 20 * uiScale)]
 
     var body: some View {
+        let shown = section.shown(hiding: hiddenGames)
+        let _ = plays
         ScrollView {
             LazyVGrid(columns: columns, spacing: 20 * uiScale) {
                 ForEach(section.items(hiding: hiddenGames)) { item in
@@ -198,8 +195,11 @@ private struct SectionView: View {
                     case .game(let activity):
                         TileButton { open(activity) } label: { ActivityTile(activity: activity) }
                     case .group(let group):
-                        let games = group.games.filter(section.shown(hiding: hiddenGames).contains)
-                        TileButton { open(group) } label: { GroupTile(group: group, games: games) }
+                        TileButton {
+                            withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) { popped = group }
+                        } label: {
+                            GroupTile(group: group, games: group.games.filter(shown.contains))
+                        }
                     }
                 }
             }
@@ -207,28 +207,73 @@ private struct SectionView: View {
             .padding(.top, 20 * uiScale)
         }
         .background(PlayfulBackground())
+        .overlay {
+            if let group = popped {
+                ZStack {
+                    // Tap around the card to close it
+                    Color.black.opacity(0.35)
+                        .ignoresSafeArea()
+                        .onTapGesture { close() }
+                        .accessibilityLabel("Close \(group.title)")
+                        .accessibilityAddTraits(.isButton)
+                        .accessibilityAction { close() }
+                        .transition(.opacity)
+                    GroupCard(group: group, games: group.games.filter(shown.contains)) { activity in
+                        close()
+                        open(activity)
+                    } close: { close() }
+                    .transition(.scale(scale: 0.6).combined(with: .opacity))
+                }
+                .accessibilityAddTraits(.isModal)
+            }
+        }
+        .onDisappear { popped = nil }
+    }
+
+    private func close() {
+        withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { popped = nil }
     }
 }
 
-/// A group's games, as big tiles.
-private struct GroupView: View {
+/// A group's games on a card that pops up over the section page, with its name and a close button.
+private struct GroupCard: View {
     let group: GameGroup
+    let games: [Activity]
     let open: (Activity) -> Void
-    @AppStorage(Ages.hiddenKey) private var hiddenGames = ""
-    private let columns = [GridItem(.adaptive(minimum: 150 * uiScale), spacing: 20 * uiScale)]
+    let close: () -> Void
+    private let columns = [GridItem(.adaptive(minimum: 140 * uiScale), spacing: 16 * uiScale)]
 
     var body: some View {
-        let hidden = Ages.hidden(hiddenGames)
-        ScrollView {
-            LazyVGrid(columns: columns, spacing: 20 * uiScale) {
-                ForEach(group.games.filter { !hidden.contains($0) }) { activity in
+        VStack(spacing: 18 * uiScale) {
+            HStack {
+                Text(group.title)
+                    .font(.kid(30))
+                    .foregroundStyle(.white)
+                    .shadow(color: Color.outline.opacity(0.5), radius: 0, x: 2, y: 2)
+                Spacer()
+                Button(action: close) {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 18 * uiScale, weight: .heavy))
+                        .foregroundStyle(Color.outline)
+                        .frame(width: 44 * uiScale, height: 44 * uiScale)
+                        .background(Circle().fill(.white))
+                        .overlay(Circle().strokeBorder(Color.outline, lineWidth: 2.5))
+                }
+                .accessibilityLabel("Close")
+            }
+            LazyVGrid(columns: columns, spacing: 28 * uiScale) {
+                ForEach(games) { activity in
                     TileButton { open(activity) } label: { ActivityTile(activity: activity) }
                 }
             }
-            .padding(20 * uiScale)
-            .padding(.top, 20 * uiScale)
+            .padding(.top, 16 * uiScale)  // room for the icons popping over the tiles
         }
-        .background(PlayfulBackground())
+        .padding(20 * uiScale)
+        .frame(maxWidth: 560 * uiScale)
+        .cartoonCard(group.color, cornerRadius: 34 * uiScale)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("Group card")
+        .padding(20 * uiScale)
     }
 }
 
@@ -261,6 +306,7 @@ private struct GroupTile: View {
         }
         .frame(maxWidth: .infinity, minHeight: 160 * uiScale)
         .cartoonCard(group.color)
+        .overlay(alignment: .topTrailing) { if games.contains(where: { NewGames.isNew($0) }) { NewBadge() } }
         .accessibilityElement(children: .combine)
     }
 }
@@ -379,6 +425,7 @@ private struct SectionTile: View {
         .padding(.bottom, 16 * uiScale)
         .frame(maxWidth: .infinity, minHeight: height)
         .cartoonCard(section.color)
+        .overlay(alignment: .topTrailing) { if games.contains(where: { NewGames.isNew($0) }) { NewBadge() } }
         .accessibilityElement(children: .combine)
     }
 }
@@ -402,6 +449,30 @@ private struct ActivityTile: View {
         }
         .frame(maxWidth: .infinity, minHeight: 160 * uiScale)
         .cartoonCard(activity.color)
+        .overlay(alignment: .topTrailing) { if NewGames.isNew(activity) { NewBadge() } }
+    }
+}
+
+/// A sparkly sticker on anything new she hasn't played yet; it goes once she plays it.
+private struct NewBadge: View {
+    var body: some View {
+        Text("New!")
+            .font(.kid(18))
+            .foregroundStyle(.white)
+            .padding(.horizontal, 12 * uiScale)
+            .padding(.vertical, 5 * uiScale)
+            .background(Capsule().fill(Color(red: 0.98, green: 0.45, blue: 0.55)))
+            .overlay(Capsule().strokeBorder(Color.outline, lineWidth: 2.5))
+            .overlay(alignment: .topTrailing) {
+                Image(systemName: "sparkle")
+                    .font(.system(size: 16 * uiScale, weight: .bold))
+                    .foregroundStyle(Color(red: 1.0, green: 0.85, blue: 0.3))
+                    .shadow(color: Color.outline.opacity(0.4), radius: 0, x: 1, y: 1)
+                    .offset(x: 8 * uiScale, y: -10 * uiScale)
+            }
+            .rotationEffect(.degrees(10))
+            .offset(x: 6 * uiScale, y: -8 * uiScale)
+            .accessibilityLabel("New")
     }
 }
 
