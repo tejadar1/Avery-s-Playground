@@ -71,7 +71,7 @@ final class GroupTests: XCTestCase {
     }
 }
 
-final class NewGamesTests: XCTestCase {
+final class NewStickerTests: XCTestCase {
     func testOnlyTheLatestGamesAreNewUntilPlayed() {
         let defaults = UserDefaults(suiteName: "NewGamesTest")!
         defaults.removePersistentDomain(forName: "NewGamesTest")
