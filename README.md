@@ -5,7 +5,10 @@ A colorful, offline iPhone and iPad app for little kids (about ages 2–6), buil
 ## Games
 
 The home screen has three big choices: **Learn** (letters, words, numbers, music and science), **Play** (pretend, art
-and quiet toys) and **Team Up** (games and morning and bedtime routines with a grown-up).
+and quiet toys) and **Team Up** (games and morning and bedtime routines with a grown-up). Each opens a short page of
+favorites and groups (Letters, Sounds, Numbers, Shapes & Colors, Salon, Board Games...), each group a page of two to
+five games (`App/GameGroup.swift`), so no page has more than about a dozen tiles. For grown-ups, the pencil on the home
+screen has the child's age, which games show, and Most played: how often each game has been opened on this device.
 
 | | Game | What happens |
 |---|---|---|

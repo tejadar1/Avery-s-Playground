@@ -69,6 +69,16 @@ struct HomeView: View {
                     }
                     .toolbar { ToolbarItem(placement: .topBarTrailing) { MusicButton() } }
             }
+            .navigationDestination(for: GameGroup.self) { group in
+                GroupView(group: group) { path.append($0) }
+                    .navigationTitle(group.title)
+                    .navigationBarTitleDisplayMode(.inline)
+                    .onAppear {
+                        Music.shared.play(.home)
+                        Speaker.shared.noGameOpen()
+                    }
+                    .toolbar { ToolbarItem(placement: .topBarTrailing) { MusicButton() } }
+            }
             .navigationDestination(for: Activity.self) { activity in
                 // Games lay out differently on a screen much wider than tall (an iPad on its side).
                 GeometryReader { screen in
@@ -80,6 +90,7 @@ struct HomeView: View {
                     .onAppear {
                         Music.shared.play(activity.tune)
                         Speaker.shared.gameOpened()
+                        PlayCounts.add(activity)
                     }
                     .onDisappear { Speaker.shared.gameClosed() }
                     // Leaving a game asks first, so a stray tap (or swipe from the edge) doesn't end it.
@@ -172,19 +183,23 @@ private struct TileButton<Label: View>: View {
     }
 }
 
-/// One section's games.
+/// One section's tiles: games and groups of games.
 private struct SectionView: View {
     let section: HomeSection
-    let open: (Activity) -> Void
+    let open: (any Hashable) -> Void
     @AppStorage(Ages.hiddenKey) private var hiddenGames = ""
     private let columns = [GridItem(.adaptive(minimum: 150 * uiScale), spacing: 20 * uiScale)]
 
     var body: some View {
         ScrollView {
             LazyVGrid(columns: columns, spacing: 20 * uiScale) {
-                ForEach(section.shown(hiding: hiddenGames)) { activity in
-                    TileButton { open(activity) } label: {
-                        ActivityTile(activity: activity)
+                ForEach(section.items(hiding: hiddenGames)) { item in
+                    switch item {
+                    case .game(let activity):
+                        TileButton { open(activity) } label: { ActivityTile(activity: activity) }
+                    case .group(let group):
+                        let games = group.games.filter(section.shown(hiding: hiddenGames).contains)
+                        TileButton { open(group) } label: { GroupTile(group: group, games: games) }
                     }
                 }
             }
@@ -192,6 +207,61 @@ private struct SectionView: View {
             .padding(.top, 20 * uiScale)
         }
         .background(PlayfulBackground())
+    }
+}
+
+/// A group's games, as big tiles.
+private struct GroupView: View {
+    let group: GameGroup
+    let open: (Activity) -> Void
+    @AppStorage(Ages.hiddenKey) private var hiddenGames = ""
+    private let columns = [GridItem(.adaptive(minimum: 150 * uiScale), spacing: 20 * uiScale)]
+
+    var body: some View {
+        let hidden = Ages.hidden(hiddenGames)
+        ScrollView {
+            LazyVGrid(columns: columns, spacing: 20 * uiScale) {
+                ForEach(group.games.filter { !hidden.contains($0) }) { activity in
+                    TileButton { open(activity) } label: { ActivityTile(activity: activity) }
+                }
+            }
+            .padding(20 * uiScale)
+            .padding(.top, 20 * uiScale)
+        }
+        .background(PlayfulBackground())
+    }
+}
+
+/// A group's tile: its games' icons fanned out, like a home-screen tile, and its name.
+private struct GroupTile: View {
+    let group: GameGroup
+    let games: [Activity]
+
+    var body: some View {
+        VStack(spacing: 4 * uiScale) {
+            HStack(spacing: -44 * uiScale) {
+                ForEach(Array(games.prefix(3).enumerated()), id: \.offset) { index, activity in
+                    Image(activity.icon)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(height: 84 * uiScale)
+                        .rotationEffect(.degrees(Double(index - 1) * 10))
+                }
+            }
+            .frame(height: 120 * uiScale)
+            .offset(y: -20 * uiScale)  // pops out over the top edge of the tile, like a game's
+            .padding(.bottom, -20 * uiScale)
+            .accessibilityHidden(true)
+            Text(group.title)
+                .font(.kid(24))
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+                .foregroundStyle(.white)
+                .shadow(color: Color.outline.opacity(0.5), radius: 0, x: 2, y: 2)
+        }
+        .frame(maxWidth: .infinity, minHeight: 160 * uiScale)
+        .cartoonCard(group.color)
+        .accessibilityElement(children: .combine)
     }
 }
 

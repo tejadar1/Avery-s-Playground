@@ -268,6 +268,15 @@ final class ScreenshotTests: XCTestCase {
 
         // Which home-screen choice each game is under (Activity.section in the app).
         let learn = ["Stories", "Read", "Rhyme Time", "What's Next?", "Sort It", "Feelings", "Math", "Español", "ABC", "Trace", "Spell", "1 2 3", "Sound Spy", "Clap It", "Piano", "Balance Scale", "Sink or Float", "Coco Code", "Big to Small", "Life Cycles", "Ramps", "In, On, Under", "Abacus", "Shapes", "Light to Dark"], teamUp = ["Bingo", "Number Race", "Fruit Picking", "Tic-Tac-Toe", "Memory", "Hide Coco", "I Spy", "Go Fishing", "Day & Night", "Helper"]
+        // Which group tile a game sits behind on its section page (GameGroup in the app); the rest are on the page itself.
+        let groups: [String: [String]] = [
+            "Letters": ["ABC", "Trace", "Spell"], "Sounds": ["Sound Spy", "Rhyme Time", "Clap It"], "Numbers": ["1 2 3", "Math", "Abacus"],
+            "Shapes & Colors": ["Shapes", "Big to Small", "Light to Dark"], "Brain Games": ["What's Next?", "Sort It", "In, On, Under", "Coco Code"],
+            "Science": ["Balance Scale", "Sink or Float", "Life Cycles", "Ramps"], "Salon": ["Nail Salon", "Hair Salon", "Dress Up"],
+            "Pretend": ["Dentist", "Bake Shop", "Car Wash", "Dino Dig"], "Art": ["Coloring", "Draw"], "Puzzles & Mazes": ["Puzzles", "Maze", "Find It", "Coco Hop"],
+            "Quiet Toys": ["Busy Board", "Blocks", "Garden"], "Board Games": ["Number Race", "Bingo", "Fruit Picking", "Tic-Tac-Toe", "Go Fishing"],
+            "Find & Hide": ["Memory", "Hide Coco", "I Spy"],
+        ]
         var missing: [String] = []
         for (index, game) in games.enumerated() {
             let choice = learn.contains(game.title) ? "Learn" : teamUp.contains(game.title) ? "Team Up" : "Play"
@@ -280,17 +289,26 @@ final class ScreenshotTests: XCTestCase {
                 app.launch()
                 _ = section.waitForExistence(timeout: 20)
             }
-            tap(section)
-            sleep(1)
+            let group = groups.first { $0.value.contains(game.title) }?.key
+            // The section page, then the game's group page if it has one
+            let openPage = {
+                self.tap(section)
+                sleep(1)
+                guard let group else { return }
+                let groupTile = self.app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", group)).firstMatch
+                for _ in 0..<6 where !groupTile.waitForExistence(timeout: 1) { self.app.swipeUp() }
+                self.tap(groupTile)
+                sleep(1)
+            }
+            openPage()
             let tile = button(game.title)
             // The grid only makes tiles as they come into view: scroll down to the later ones
-            // Learn has 25 tiles, so the last ones can take many swipes
+            // A page has at most a dozen tiles now, but swipe generously
             for _ in 0..<14 where !tile.waitForExistence(timeout: 1) { app.swipeUp() }
             // A tap during the trip home can be missed (it was once, on iPad landscape): go home and open the section again.
             for _ in 0..<2 where !tile.waitForExistence(timeout: 3) {
                 goHome()
-                tap(section)
-                sleep(1)
+                openPage()
                 for _ in 0..<14 where !tile.waitForExistence(timeout: 1) { app.swipeUp() }
             }
             // Still not there: a picture of what's on screen instead, and on to the next game

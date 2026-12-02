@@ -205,6 +205,7 @@ struct GrownUpSettings: View {
                 NavigationLink { NameEntry() } label: { row("Change name", symbol: "pencil") }
                 NavigationLink { AgeEntry() } label: { row("Age and games", symbol: "checklist") }
                 NavigationLink { RestEntry() } label: { row("Time to rest", symbol: "moon.zzz") }
+                NavigationLink { MostPlayed() } label: { row("Most played", symbol: "chart.bar") }
             }
             .padding(30 * uiScale)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -225,5 +226,39 @@ struct GrownUpSettings: View {
             .foregroundStyle(Color.outline)
             .frame(maxWidth: 420 * uiScale, minHeight: 64 * uiScale)
             .cartoonCard(.white, cornerRadius: 22 * uiScale)
+    }
+}
+
+/// For the grown-up: how often each game has been opened on this iPad, most first, and the ones not tried yet. Which
+/// games she comes back to, and which she never opens, says what to keep.
+struct MostPlayed: View {
+    private let counts = PlayCounts.all()
+
+    var body: some View {
+        let played = Activity.allCases.filter { counts[$0, default: 0] > 0 }.sorted { counts[$0, default: 0] > counts[$1, default: 0] }
+        let notYet = Activity.allCases.filter { counts[$0, default: 0] == 0 }
+        List {
+            Section(played.isEmpty ? "Nothing played yet" : "Most played") {
+                ForEach(played) { game in
+                    row(game, detail: counts[game, default: 0] == 1 ? "once" : "\(counts[game, default: 0]) times")
+                }
+            }
+            if !notYet.isEmpty {
+                Section("Not played yet") {
+                    ForEach(notYet) { game in row(game, detail: "") }
+                }
+            }
+        }
+        .navigationTitle("Most played")
+    }
+
+    private func row(_ game: Activity, detail: String) -> some View {
+        HStack(spacing: 12) {
+            Image(game.icon).resizable().scaledToFit().frame(width: 36, height: 36)
+            Text(game.title).font(.kid(18))
+            Spacer()
+            Text(detail).font(.kid(16)).foregroundStyle(.secondary)
+        }
+        .foregroundStyle(Color.outline)
     }
 }

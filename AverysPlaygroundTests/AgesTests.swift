@@ -36,3 +36,37 @@ final class AgesTests: XCTestCase {
         XCTAssertNil(Ages.nextAge(after: "", setOn: 0, now: now))
     }
 }
+
+final class GroupTests: XCTestCase {
+    func testEveryGameIsOnItsSectionPageExactlyOnce() {
+        for section in HomeSection.allCases {
+            var games: [Activity] = []
+            for item in section.layout {
+                switch item {
+                case .game(let game): games.append(game)
+                case .group(let group): games += group.games
+                }
+            }
+            XCTAssertEqual(games.count, Set(games).count, "\(section) lists a game twice")
+            XCTAssertEqual(Set(games), Set(section.activities), "\(section) shows all its games and only its own")
+        }
+        XCTAssertLessThanOrEqual(HomeSection.learn.layout.count, 12, "short enough for a three-year-old")
+    }
+
+    func testAGroupWithOneGameLeftShowsJustThatGame() {
+        // Hiding all of Letters but ABC leaves ABC as a plain tile
+        let items = HomeSection.learn.items(hiding: "tracing,spelling")
+        XCTAssertTrue(items.contains(.game(.abc)))
+        XCTAssertFalse(items.contains(.group(.letters)))
+        XCTAssertFalse(HomeSection.learn.items(hiding: "abc,tracing,spelling").contains(.group(.letters)), "an empty group doesn't show")
+    }
+
+    func testPlaysAreCounted() {
+        let defaults = UserDefaults(suiteName: "PlayCountsTest")!
+        defaults.removePersistentDomain(forName: "PlayCountsTest")
+        PlayCounts.add(.abacus, defaults)
+        PlayCounts.add(.abacus, defaults)
+        PlayCounts.add(.shapes, defaults)
+        XCTAssertEqual(PlayCounts.all(defaults), [.abacus: 2, .shapes: 1])
+    }
+}
