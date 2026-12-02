@@ -1,1 +1,2 @@
 - Car Wash: the next tool to use gives a little hop every few seconds instead of bouncing nonstop.
+- The Big to Small icon fits its tile now (the tower poked up into the tile above), and the Dino Dig, Coloring and Super Coco icons stay inside their frames.

@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<g transform="translate(-1.8 -6.1) scale(0.969)">
   <!-- Super Coco: Coco in her cape and mask, flying, with speed lines and stars -->
 <path d="M20 160 q30 -16 60 0 t60 0 t60 0" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".7"/><path d="M14 120 l6 0" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity=".8"/><path d="M10 96 l6 0" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity=".8"/><path d="M20 72 l6 0" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity=".8"/><g transform="translate(22 12) rotate(-18 84.0 88.0) scale(0.4)">
   <!-- Super Coco: Coco in her own superhero cape, mask and badge. Mixed style: thin outline around the silhouette, soft two-tone colors, small dot eyes. -->
@@ -63,4 +64,5 @@
     <circle cx="0" cy="0" r="9" fill="#F9D56E"/>
   </g>
 </g><path d="M160 26 l4 -10 l4 10 l10 2 l-8 6 l2 10 l-8 -6 l-8 6 l2 -10 l-8 -6Z" fill="#F6C945" stroke="#4A2C2A" stroke-width="3" stroke-linejoin="round"/><path d="M176 150 l4 -10 l4 10 l10 2 l-8 6 l2 10 l-8 -6 l-8 6 l2 -10 l-8 -6Z" fill="#F6C945" stroke="#4A2C2A" stroke-width="3" stroke-linejoin="round"/>
+</g>
 </svg>
