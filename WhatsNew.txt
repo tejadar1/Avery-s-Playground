@@ -1,1 +1,0 @@
-- In, On, Under: the room sits in the middle of the screen again (the table was cut off at the left edge).
