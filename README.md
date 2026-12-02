@@ -8,7 +8,7 @@ The home screen has three big choices: **Learn** (letters, words, numbers, music
 and quiet toys) and **Team Up** (games and morning and bedtime routines with a grown-up). Each opens a short page of
 favorites and groups (Letters, Sounds, Numbers, Shapes & Colors, Salon, Board Games...), each group a card of two to
 five games that pops up over the page (`App/GameGroup.swift`), so no page has more than about a dozen tiles. A "New!" sticker marks a game from the
-latest update she hasn't opened yet (`NewGames.latest`: add each new game there). For grown-ups, the pencil on the home
+latest update she hasn't opened yet (any game added later gets it by itself). For grown-ups, the pencil on the home
 screen has the child's age, which games show, and Most played: how often each game has been opened on this device.
 
 | | Game | What happens |

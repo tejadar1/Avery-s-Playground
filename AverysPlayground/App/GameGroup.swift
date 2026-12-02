@@ -111,7 +111,8 @@ enum PlayCounts {
 enum NewGames {
     static let knownKey = "knownGames"
 
-    /// The games the latest update added. Add each new game here when it goes in.
+    /// The games the update that brought the New! sticker added, so they get it on that first launch. Games added
+    /// after that are new without being listed: they aren't among the games known on that first launch.
     static let latest: Set<Activity> = [.abacus, .shapes, .shades]
 
     static func isNew(_ game: Activity, _ defaults: UserDefaults = .standard) -> Bool {
