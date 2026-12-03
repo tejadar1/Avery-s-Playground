@@ -3,7 +3,8 @@ import SwiftUI
 /// Read: Coco reads a short everyday phrase first ("I see a cat."), lighting up each word as she says it. Then it's
 /// the child's turn: she slides her finger along under the words like a reading pointer. The bar fills under her
 /// finger and the word is sounded out as she goes, c... a... t..., then said whole, cat!, so she can say it along.
-/// Words to know by heart (the, see, I) can't be sounded out, so they're said whole as her finger starts them.
+/// Words to know by heart (the, see, I) can't be sounded out, so they're said whole as her finger starts them, and
+/// their bar is orange from the start. Coco's tab rides under her finger, like Reading.com's read-along.
 /// The picture is a clue the whole time; tap any word to hear it again.
 enum ReadAlong {
     struct Sentence: Equatable {
@@ -80,6 +81,8 @@ struct ReadAlongView: View {
     /// How far her finger is along the word she's on (0 to 1), and how many of its sounds have played.
     @State private var progress: CGFloat = 0
     @State private var soundsSaid = 0
+    /// Where her finger is while she slides: Coco's tab rides along under it, like a reading pointer.
+    @State private var finger: CGPoint?
     @State private var reader: Task<Void, Never>?
     @State private var cheer = ""
     @State private var cheerCount = 0
@@ -109,8 +112,23 @@ struct ReadAlongView: View {
             .padding(24 * uiScale)
             .frame(maxWidth: .infinity)
             .coordinateSpace(.named("sentence"))
+            .overlay(alignment: .topLeading) {
+                // Coco's tab under the word she's on, riding along under her finger as she slides
+                if !listening, !done, let box = frames[at] {
+                    tab.position(x: max(finger?.x ?? 0, box.minX + 32 * uiScale), y: box.maxY - 24 * uiScale)
+                        .animation(.interactiveSpring(response: 0.25, dampingFraction: 0.8), value: finger)
+                        .animation(.spring(response: 0.3, dampingFraction: 0.7), value: at)
+                }
+            }
             .contentShape(Rectangle())
-            .gesture(DragGesture(minimumDistance: 8, coordinateSpace: .named("sentence")).onChanged { slide(to: $0.location) })
+            .gesture(
+                DragGesture(minimumDistance: 8, coordinateSpace: .named("sentence"))
+                    .onChanged { drag in
+                        finger = drag.location
+                        slide(to: drag.location)
+                    }
+                    .onEnded { _ in finger = nil }
+            )
             .cartoonCard(Color(red: 1.0, green: 0.98, blue: 0.93), cornerRadius: 30 * uiScale)
 
             Spacer(minLength: 0)
@@ -129,6 +147,9 @@ struct ReadAlongView: View {
         let sounds = ReadAlong.sounds(of: word)
         let lit = read || said ? sounds.count : here ? soundsSaid : 0
         let fill: CGFloat = read ? 1 : here ? progress : 0
+        // A word to know by heart has an orange bar from the start, so it's clear it isn't sounded out (like of in Reading.com)
+        let heart = ReadAlong.heartWords.contains(ReadAlong.bare(word))
+        let orange = Color(red: 1.0, green: 0.62, blue: 0.22), blue = Color(red: 0.36, green: 0.4, blue: 0.75)
         return VStack(spacing: 6 * uiScale) {
             HStack(spacing: 0) {
                 ForEach(Array(sounds.enumerated()), id: \.offset) { n, sound in
@@ -148,18 +169,18 @@ struct ReadAlongView: View {
             .accessibilityAction { help(with: word) }
             // The bar fills under her finger as she slides along the word
             Capsule()
-                .fill(Color.outline.opacity(0.12))
+                .fill(heart ? orange.opacity(0.35) : Color.outline.opacity(0.12))
                 .overlay(alignment: .leading) {
                     GeometryReader { bar in
                         Capsule()
-                            .fill(read ? Color(red: 0.36, green: 0.4, blue: 0.75) : Color(red: 1.0, green: 0.68, blue: 0.25))
+                            .fill(heart ? orange : blue)
                             .frame(width: max(bar.size.height, bar.size.width * fill))
                             .opacity(fill > 0 ? 1 : 0)
                     }
                 }
                 .frame(height: 12 * uiScale)
-            // Coco's tab under the word she's on: slide along from it, or tap it
-            if here { tab } else { tab.hidden() }  // keeps its space; hidden ones aren't buttons, even to VoiceOver
+            // Room for Coco's tab under every word, so the lines don't jump as it moves (the tab itself rides on top)
+            tab.hidden()
         }
         .fixedSize()
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("sentence")) } action: { frames[index] = $0 }
