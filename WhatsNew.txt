@@ -1,1 +1,2 @@
 - Read: Coco's tab now rides under the child's finger as she slides along the words, like a reading pointer, and words to know by heart (I, the, see) have an orange bar from the start so it's clear they aren't sounded out.
+- Tapping Learn, Play, Team Up or a group says its name out loud ("Numbers!"), for a child who can't read the labels yet.

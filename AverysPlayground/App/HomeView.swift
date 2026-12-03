@@ -41,7 +41,10 @@ struct HomeView: View {
                     LazyVGrid(columns: columns, spacing: 20 * uiScale) {
                         // A section whose games are all hidden doesn't show.
                         ForEach(HomeSection.allCases.filter { !$0.shown(hiding: hiddenGames).isEmpty }) { section in
-                            TileButton { path.append(section) } label: {
+                            TileButton {
+                                Speaker.shared.say(Speaker.book + section.title)  // its name, for a child who can't read yet
+                                path.append(section)
+                            } label: {
                                 SectionTile(section: section, games: section.shown(hiding: hiddenGames), height: tileHeight, iconHeight: iconHeight)
                             }
                         }
@@ -203,6 +206,7 @@ private struct SectionView: View {
                         TileButton { open(activity) } label: { ActivityTile(activity: activity) }
                     case .group(let group):
                         TileButton {
+                            Speaker.shared.say(Speaker.book + group.title)  // its name, for a child who can't read yet
                             withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) { popped = group }
                         } label: {
                             GroupTile(group: group, games: group.games.filter(shown.contains))

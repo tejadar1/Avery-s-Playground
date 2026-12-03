@@ -2248,6 +2248,7 @@ book:All
 book:All summer, the little ant worked hard, carrying food to her home.
 book:And
 book:Animals
+book:Art
 book:At
 book:At the top was a giant's castle. Fee, fi, fo, fum!
 book:Avery
@@ -2272,10 +2273,12 @@ book:Bless me, Mom
 book:Blow dryer
 book:Blue
 book:Blue! Like a whale.
+book:Board Games
 book:Bolt
 book:Bolt Builds a Bridge
 book:Bolt said, I can help! Let us make a plan. First the big blocks, then the long plank.
 book:Bows
+book:Brain Games
 book:Brown
 book:Brown! Like a bear.
 book:Brrr
@@ -2346,6 +2349,7 @@ book:FOUR more sleeps! They bake gingerbread cookies. Coco eats one... then two.
 book:Family
 book:Fee
 book:Feliz
+book:Find & Hide
 book:First
 book:Fix!
 book:Floss!
@@ -2430,11 +2434,13 @@ book:K is for Kite!
 book:K!
 book:L is for Lion!
 book:L!
+book:Learn
 book:Let
 book:Let's
 book:Let's have a race, said Hare.
 book:Let's play!
 book:Let's say thank you! said his wife. She sewed them tiny clothes.
+book:Letters
 book:Little
 book:Little Red Riding Hood
 book:Little Red Riding Hood went to visit her grandma.
@@ -2499,10 +2505,12 @@ book:Phew! You were so brave. Do you want to read the DANGEROUS book again?
 book:Pigtails
 book:Pink
 book:Pink! Like a flower.
+book:Play
 book:Please
 book:Please let me go, said the mouse. One day I will help you.
 book:Ponytail
 book:Presents
+book:Pretend
 book:Princess
 book:Princess Luna looked up at the stars. I see something shiny in that tree!
 book:Princess Marisol lived in the Dominican Republic, by the sea. She had a sparkly gold crown with a Bayahíbe rose.
@@ -2511,8 +2519,10 @@ book:Puff
 book:Purple! Like grapes.
 book:Purr
 book:Put on your flip-flops
+book:Puzzles & Mazes
 book:Q is for Queen!
 book:Q!
+book:Quiet Toys
 book:R is for Rainbow!
 book:R!
 book:Red
@@ -2530,11 +2540,14 @@ book:SPLASH
 book:STOMP
 book:SUPER
 book:Sad. A big hug can help.
+book:Salon
 book:Santa
 book:Scared. Hold a grown-up's hand.
+book:Science
 book:Scissors
 book:Seed, sprout, flower! That's how a flower grows!
 book:Shampoo
+book:Shapes & Colors
 book:She
 book:She baked the wheat into bread.
 book:She carries the kitty home, safe and sound. Purr, purr!
@@ -2553,6 +2566,7 @@ book:Snow
 book:So
 book:So he filled a big pot with water and put in a stone. Stone soup! he said.
 book:So she planted it all by herself. The wheat grew tall.
+book:Sounds
 book:Sponge!
 book:Sprinkle
 book:Stickers
@@ -2574,6 +2588,7 @@ book:TWO more sleeps! Coco hangs up a stocking for everyone. Even one for Mochi!
 book:Ta-da
 book:Ta-da! A bridge! Coco walked across. STOMP! STOMP!
 book:Teal
+book:Team Up
 book:Thank
 book:Thank you
 book:Thank you, Bolt! BEEP BOOP, said Bolt. Building is more fun with a friend!
