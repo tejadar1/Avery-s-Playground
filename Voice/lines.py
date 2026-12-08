@@ -27,7 +27,7 @@ clap_table = english["ClapView.swift"].split("static let words")[1].split("stati
 english["ClapView.swift"] = english["ClapView.swift"].replace(clap_table, "")
 for text in list(english.values()) + [theme]:
     for s in literals(text):
-        if "\\(" in s or not re.search(r"[A-Za-z]", s) or s.endswith(":"):  # "spell:" and such are Practice keys
+        if "\\(" in s or "{name}" in s or not re.search(r"[A-Za-z]", s) or s.endswith(":"):  # "spell:" and such are Practice keys
             continue
         if re.fullmatch(r"[a-z0-9]+(\.[a-z0-9]+)+|[a-z]{2}-[A-Z]{2}|(Icon|Picture)-.*", s):
             continue  # SF Symbol names, language codes, asset names
@@ -94,6 +94,7 @@ lines.add("book:You spelled it!")
 # Read: Bella reads each sentence and each word, and the two-letter sounds like sh as a finger slides over them
 read_along = src["ReadAlongView.swift"]
 for text in re.findall(r'Sentence\(text: "([^"]+)"', read_along):
+    text = text.replace("{name}", "Avery")  # recorded for Avery; another name is said by the device voice
     lines.add("book:" + text)
     lines.update("book:" + re.sub(r"[^a-z]", "", w.lower()) for w in text.split())
 lines.update("sound:" + ipa for ipa in re.findall(r'"\w\w": "([^"]+)"', read_along))

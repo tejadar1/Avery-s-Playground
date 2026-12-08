@@ -30,6 +30,8 @@ A big lion was sleeping in the sun.
 A blue fish!
 A boy watched the sheep on a hill.
 A bud
+A bug is on my hand. Hi, bug!
+A bug is on the rug.
 A coral reef!
 A cupcake!
 A dino to find
@@ -506,6 +508,7 @@ Coco has 6 strawberries. Mochi eats 3. How many are left?
 Coco has 6 strawberries. Mochi eats 4. How many are left?
 Coco has 6 strawberries. Mochi eats 5. How many are left?
 Coco has a secret. When a friend needs help, she puts on her cape and mask. Ta-da! She is SUPER COCO!
+Coco is a big croc.
 Coco said, Do not worry, Princess Marisol! We will find it!
 Coco wanted to cross the river, but there was no bridge. Oh no!
 Coco wants a cupcake!
@@ -990,11 +993,16 @@ I
 I am happy.
 I ate a crayon once. It tasted purple!
 I can hop.
+I can see a fish.
 I can see my face in it! Hee hee!
 I have lots and lots of teeth, and I brush every one!
 I like the sun.
 I love you.
+I see a bus.
 I see a cat.
+I see a fish. It is red!
+I see a hen.
+I see a pig.
 I spy something that
 /// tells the time
 I tried to tickle a fish, but it was too slippery! Wiggle wiggle!
@@ -1052,6 +1060,7 @@ Let's count to 9!
 Let's get her dressed! Pick some clothes.
 Let's have a race, said Hare.
 Let's pick all the fruit before the crow gets here! Stars, spin!
+Let's read some shorter ones together!
 Let's read! Tap each letter to hear its sound.
 Let's roll, Coco patrol!
 Let's say thank you! said his wife. She sewed them tiny clothes.
@@ -1080,6 +1089,7 @@ Long-Neck
 Look again!
 Look at me!
 Look at that shine!
+Look at the duck! It can swim.
 Look at the frosting color!
 Looking good!
 Loved. Say I love you too!
@@ -1108,6 +1118,7 @@ Mia
 Mia's turn
 Mmm, yummy! Thank you!
 Mochi
+Mochi can run fast.
 Mochi does a wiggly dance!
 Mochi does a wiggly dance! How would you feel?
 Mochi found her bone! Woof woof!
@@ -1122,6 +1133,7 @@ Mochi rolled in the mud! Time for a bath.
 Mochi rolled over! Rub her tummy!
 Mochi says hello
 Mochi says thank you! Lick lick!
+Mochi sits on the mat.
 Mochi wants hugs! Rub her with your finger.
 MochiBody
 MochiHead
@@ -1654,9 +1666,12 @@ The diamond fits! Snap snap!
 The egg is safe and sound! Super Coco did it!
 The elves put on their new clothes and danced. Thank you, thank you!
 The first pig built a house of straw.
+The fox is in the box.
+The frog can hop. Hop, frog, hop!
 The grasshopper played music all day. Come and play! he said.
 The heart fits! Snap snap!
 The heavy side goes down!
+The hen has an egg.
 The hexagon fits! Snap snap!
 The kind ant shared her food. Come inside and get warm!
 The lion was free! Little friends can be big helpers.
@@ -1664,6 +1679,7 @@ The little mouse chewed and chewed the ropes.
 The little red hen found some wheat.
 The moon fits! Snap snap!
 The oval fits! Snap snap!
+The pig is in the mud. Oh no, pig!
 The puppy's ball is stuck on the roof! Fly up and get it!
 The rectangle fits! Snap snap!
 The second pig built a house of sticks.
@@ -1926,6 +1942,7 @@ You turned the page! A big red balloon goes up, up, up... POP!
 You wrote your name!
 You're a nail artist!
 You're a superstar, for real life!
+You're reading so well! Let's try longer ones!
 You're so silly! Ha ha ha! Let's be silly together!
 Your cupcake
 Your first day at a new school.
@@ -2237,6 +2254,8 @@ book:A bee! BUZZ! BUZZ! Hold still. It just wants to say hi.
 book:A big bad wolf saw her. Where are you going? he asked.
 book:A big lion was sleeping in the sun.
 book:A boy watched the sheep on a hill.
+book:A bug is on my hand. Hi, bug!
+book:A bug is on the rug.
 book:A hungry traveler came to a little town. Nobody wanted to share their food.
 book:A is for Apple!
 book:A kind old shoemaker made shoes all day, but he was very tired.
@@ -2252,6 +2271,8 @@ book:Art
 book:At
 book:At the top was a giant's castle. Fee, fi, fo, fum!
 book:Avery
+book:Avery can hop and run!
+book:Avery has a pink bag.
 book:Avery! You spelled it!
 book:B is for Bear!
 book:B!
@@ -2300,11 +2321,13 @@ book:Christmas
 book:Clothes
 book:Cloud
 book:Coco
+book:Coco and Avery sing a song.
 book:Coco and Sprinkle the Unicorn
 book:Coco climbed up, up, up and... BOING! She got the crown!
 book:Coco has a secret. When a friend needs help, she puts on her cape and mask. Ta-da! She is SUPER COCO!
 book:Coco has fewer!
 book:Coco has more!
+book:Coco is a big croc.
 book:Coco said, Do not worry, Princess Marisol! We will find it!
 book:Coco wanted to cross the river, but there was no bridge. Oh no!
 book:Coco! You spelled it!
@@ -2407,11 +2430,16 @@ book:How cool!
 book:I
 book:I am happy.
 book:I can hop.
+book:I can see a fish.
 book:I is for Ice cream!
 book:I like the sun.
 book:I love you so much
 book:I love you.
+book:I see a bus.
 book:I see a cat.
+book:I see a fish. It is red!
+book:I see a hen.
+book:I see a pig.
 book:I!
 book:I'm
 book:I'm hungry
@@ -2446,6 +2474,7 @@ book:Little Red Riding Hood
 book:Little Red Riding Hood went to visit her grandma.
 book:London Bridge!
 book:Look at me!
+book:Look at the duck! It can swim.
 book:Loved. Say I love you too!
 book:Luna
 book:M is for Moon!
@@ -2456,8 +2485,10 @@ book:Marisol
 book:Mary Had a Little Lamb!
 book:Merry
 book:Mochi
+book:Mochi can run fast.
 book:Mochi has fewer!
 book:Mochi has more!
+book:Mochi sits on the mat.
 book:Mochi! You spelled it!
 book:Mom
 book:Mom and Dad hug me.
@@ -2609,12 +2640,18 @@ book:The cow and the horse chased him. You can't catch me, I'm the gingerbread m
 book:The elves put on their new clothes and danced. Thank you, thank you!
 book:The end!
 book:The first pig built a house of straw.
+book:The fox is in the box.
+book:The frog can hop. Hop, frog, hop!
 book:The grasshopper played music all day. Come and play! he said.
+book:The hen has an egg.
 book:The kind ant shared her food. Come inside and get warm!
 book:The lion was free! Little friends can be big helpers.
 book:The little mouse chewed and chewed the ropes.
 book:The little red hen found some wheat.
+book:The pig is in the mud. Oh no, pig!
 book:The second pig built a house of sticks.
+book:The sun is up. Get up!
+book:The sun is up. Get up, Avery!
 book:The third pig built a house of bricks.
 book:The three bears came home! Goldilocks woke up and ran all the way home.
 book:The wind blows, WHOOSH! The sky flashes, BOOM!
@@ -2706,6 +2743,7 @@ book:ahead
 book:all
 book:always
 book:am
+book:an
 book:and
 book:animals!
 book:ant
@@ -2718,11 +2756,13 @@ book:asked
 book:asleep
 book:at
 book:ate
+book:avery
 book:avocado
 book:avocado!
 book:away
 book:back
 book:bad
+book:bag
 book:bake
 book:baked
 book:ball!
@@ -2854,6 +2894,7 @@ book:clank!
 book:climbed
 book:clothes
 book:clothes!
+book:coco
 book:coco!
 book:cocoon
 book:cold
@@ -2865,6 +2906,7 @@ book:could
 book:cow
 book:cow!
 book:cried
+book:croc
 book:crocodile
 book:cross
 book:crown
@@ -3078,12 +3120,14 @@ book:mango
 book:mango!
 book:mashed plantains
 book:mask
+book:mat
 book:me
 book:means
 book:meow!
 book:merengue
 book:milk
 book:milk! You spelled it!
+book:mochi
 book:mom
 book:moon
 book:moon and balloon rhyme!
@@ -3180,6 +3224,7 @@ book:river
 book:robot
 book:ropes
 book:rose
+book:rug
 book:run
 book:running
 book:sad
@@ -3207,6 +3252,8 @@ book:shoes
 book:shouted
 book:shouts
 book:side
+book:sing
+book:sits
 book:six
 book:sky
 book:sleep
@@ -3221,6 +3268,7 @@ book:snowman
 book:so
 book:some
 book:something
+book:song
 book:sound
 book:soup
 book:sparkle
@@ -3254,6 +3302,7 @@ book:sun! You spelled it!
 book:sun! You wrote it!
 book:sunhat!
 book:super!
+book:swim
 book:tadpole
 book:tall
 book:tell
@@ -3511,6 +3560,7 @@ clock
 clothes
 cloud1
 cloud2
+coco
 cocoon
 codeLevel
 coin
@@ -4292,6 +4342,7 @@ heart and tree!
 heels
 hen
 here
+hi
 high,
 horse
 hot
@@ -4421,11 +4472,13 @@ ng
 night
 night sky
 nnn
+no
 none
 note
 ny,
 o
 octopus
+oh
 on
 on the table
 oopsie
@@ -4486,6 +4539,9 @@ rain
 rain,
 rainbow
 readAlongNext
+readEasy
+readHard
+readLevel
 readingRead
 readingUnlocked
 red

@@ -14,26 +14,78 @@ enum ReadAlong {
         var words: [String] { text.split(separator: " ").map(String.init) }
     }
 
-    /// Everyday phrases built from the first words children learn to read (I, see, like, look, my, go, love...),
-    /// each with a picture.
-    static let sentences = [
-        Sentence(text: "I see a cat.", picture: "cat"),
-        Sentence(text: "Look at me!", picture: "crocodile"),
-        Sentence(text: "I like the sun.", picture: "sun"),
-        Sentence(text: "I can hop.", picture: "frog"),
-        Sentence(text: "Here is my dog.", picture: "dog"),
-        Sentence(text: "We like to play.", picture: "ball"),
-        Sentence(text: "I love you.", picture: "heart"),
-        Sentence(text: "What is this? A box!", picture: "box"),
-        Sentence(text: "Go to bed.", picture: "bed"),
-        Sentence(text: "I am happy.", picture: "face-happy"),
-        Sentence(text: "Mom and Dad hug me.", picture: "hug"),
-        Sentence(text: "Good night, moon.", picture: "moon"),
+    /// A ladder of sentences, each level a little longer: three words, then four or five, then her name and her
+    /// favorite things, then two-sentence stories. Every word is one she can sound out (cat, fox, swim) or a word to
+    /// know by heart (the, is, oh). {name} is her name.
+    static let levels: [[Sentence]] = [
+        [
+            Sentence(text: "I see a cat.", picture: "cat"),
+            Sentence(text: "I can hop.", picture: "frog"),
+            Sentence(text: "Look at me!", picture: "crocodile"),
+            Sentence(text: "I see a pig.", picture: "pig"),
+            Sentence(text: "I love you.", picture: "heart"),
+            Sentence(text: "I see a hen.", picture: "hen"),
+            Sentence(text: "Go to bed.", picture: "bed"),
+            Sentence(text: "I see a bus.", picture: "bus"),
+            Sentence(text: "I am happy.", picture: "face-happy"),
+        ],
+        [
+            Sentence(text: "I like the sun.", picture: "sun"),
+            Sentence(text: "Here is my dog.", picture: "dog"),
+            Sentence(text: "The fox is in the box.", picture: "fox"),
+            Sentence(text: "We like to play.", picture: "ball"),
+            Sentence(text: "A bug is on the rug.", picture: "ladybug"),
+            Sentence(text: "What is this? A box!", picture: "box"),
+            Sentence(text: "The hen has an egg.", picture: "egg"),
+            Sentence(text: "Mom and Dad hug me.", picture: "hug"),
+            Sentence(text: "I can see a fish.", picture: "fish"),
+            Sentence(text: "Good night, moon.", picture: "moon"),
+        ],
+        [
+            Sentence(text: "{name} can hop and run!", picture: "avery"),
+            Sentence(text: "Coco is a big croc.", picture: "crocodile"),
+            Sentence(text: "Mochi can run fast.", picture: "dog"),
+            Sentence(text: "{name} has a pink bag.", picture: "purse"),
+            Sentence(text: "Mochi sits on the mat.", picture: "dog"),
+            Sentence(text: "Coco and {name} sing a song.", picture: "note"),
+        ],
+        [
+            Sentence(text: "The frog can hop. Hop, frog, hop!", picture: "frog"),
+            Sentence(text: "I see a fish. It is red!", picture: "fish"),
+            Sentence(text: "Look at the duck! It can swim.", picture: "duck"),
+            Sentence(text: "The sun is up. Get up, {name}!", picture: "sunrise"),
+            Sentence(text: "A bug is on my hand. Hi, bug!", picture: "ladybug"),
+            Sentence(text: "The pig is in the mud. Oh no, pig!", picture: "mud"),
+        ],
     ]
+
+    /// Every sentence, all levels.
+    static var sentences: [Sentence] { levels.flatMap { $0 } }
+
+    /// The sentence with her name in it.
+    static func named(_ sentence: Sentence, _ name: String) -> Sentence {
+        Sentence(text: sentence.text.replacingOccurrences(of: "{name}", with: name), picture: sentence.picture)
+    }
+
+    /// After a sentence: one she read mostly herself counts toward the next level (four move her up); one where she
+    /// needed help on more than half the words counts toward an easier one (two in a row move her down).
+    static func step(level: Int, easy: Int, hard: Int, helped: Int, words: Int) -> (level: Int, easy: Int, hard: Int) {
+        if helped * 2 > words {
+            return hard + 1 >= 2 && level > 0 ? (level - 1, 0, 0) : (level, 0, hard + 1)
+        }
+        return easy + 1 >= 4 && level < levels.count - 1 ? (level + 1, 0, 0) : (level, easy + 1, 0)
+    }
 
     /// Words to know by heart: the common ones that don't sound out letter by letter.
     static let heartWords: Set<String> = ["the", "a", "i", "is", "see", "like", "to", "look", "me", "my", "we", "play", "here",
-                                         "go", "you", "love", "what", "good", "night", "moon", "happy"]
+                                         "go", "you", "love", "what", "good", "night", "moon", "happy", "hi", "oh", "no"]
+    /// Names are said whole, never sounded out.
+    static let names: Set<String> = ["coco", "mochi", "avery"]
+
+    static func isHeart(_ word: String, name: String) -> Bool {
+        let plain = bare(word)
+        return heartWords.contains(plain) || names.contains(plain) || plain == bare(name)
+    }
     /// Two letters that make one sound, and that sound (IPA, recorded as "sound:" lines like the letters').
     static let digraphs: [String: String] = ["sh": "ʃ", "ch": "tʃ", "th": "θ", "ck": "k", "ll": "l", "ss": "s", "ff": "f", "ng": "ŋ"]
 
@@ -70,6 +122,12 @@ enum ReadAlong {
 struct ReadAlongView: View {
     @Environment(\.isWide) private var isWide
     @AppStorage("readAlongNext") private var next = 0
+    /// Her level on the ladder, and how many sentences in a row went easily or needed a lot of help.
+    @AppStorage("readLevel") private var level = 0
+    @AppStorage("readEasy") private var easy = 0
+    @AppStorage("readHard") private var hard = 0
+    /// The words she needed help on in this sentence: tapped to hear, or skipped with Coco's tab.
+    @State private var helped: Set<Int> = []
     @State private var sentence = ReadAlong.sentences[0]
     /// The word she's on; past the last word means she's read it all.
     @State private var at = 0
@@ -136,7 +194,7 @@ struct ReadAlongView: View {
         .padding([.horizontal, .bottom])
         .background(Scenery(.library).ignoresSafeArea())
         .celebration(wins)
-        .onAppear { start(ReadAlong.sentences[next % ReadAlong.sentences.count]) }
+        .onAppear { start(current) }
         .onDisappear { reader?.cancel() }
     }
 
@@ -148,7 +206,7 @@ struct ReadAlongView: View {
         let lit = read || said ? sounds.count : here ? soundsSaid : 0
         let fill: CGFloat = read ? 1 : here ? progress : 0
         // A word to know by heart has an orange bar from the start, so it's clear it isn't sounded out (like of in Reading.com)
-        let heart = ReadAlong.heartWords.contains(ReadAlong.bare(word))
+        let heart = ReadAlong.isHeart(word, name: Kid.name)
         let orange = Color(red: 1.0, green: 0.62, blue: 0.22), blue = Color(red: 0.36, green: 0.4, blue: 0.75)
         return VStack(spacing: 6 * uiScale) {
             HStack(spacing: 0) {
@@ -161,12 +219,12 @@ struct ReadAlongView: View {
             .padding(.horizontal, 6 * uiScale)
             .background(RoundedRectangle(cornerRadius: 12 * uiScale).fill(Color(red: 1.0, green: 0.85, blue: 0.4).opacity(said ? 0.8 : 0)))
             .contentShape(Rectangle())
-            .onTapGesture { pokes[index, default: 0] += 1; help(with: word) }
+            .onTapGesture { pokes[index, default: 0] += 1; help(with: word, at: index) }
             .boing(pokes[index, default: 0])
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(word)
             .accessibilityAddTraits(.isButton)
-            .accessibilityAction { help(with: word) }
+            .accessibilityAction { help(with: word, at: index) }
             // The bar fills under her finger as she slides along the word
             Capsule()
                 .fill(heart ? orange.opacity(0.35) : Color.outline.opacity(0.12))
@@ -192,15 +250,22 @@ struct ReadAlongView: View {
             .padding(.horizontal, 14 * uiScale)
             .padding(.vertical, 6 * uiScale)
             .cartoonCard(.white, cornerRadius: 18 * uiScale)
-            .onTapGesture { wordDone() }
+            .onTapGesture { wordDone(tapped: true) }
             .accessibilityLabel("Next word")
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { wordDone() }
     }
 
+    /// The sentence to read now: the next one on her level.
+    private var current: ReadAlong.Sentence {
+        let sentences = ReadAlong.levels[min(level, ReadAlong.levels.count - 1)]
+        return ReadAlong.named(sentences[next % sentences.count], Kid.name)
+    }
+
     private func start(_ new: ReadAlong.Sentence) {
         reader?.cancel()
         withAnimation(.spring) {
+            helped = []
             sentence = new
             at = 0
             progress = 0
@@ -238,7 +303,7 @@ struct ReadAlongView: View {
         guard along > progress else { return }
         progress = along
         let word = sentence.words[at], sounds = ReadAlong.sounds(of: word)
-        if ReadAlong.heartWords.contains(ReadAlong.bare(word)) {
+        if ReadAlong.isHeart(word, name: Kid.name) {
             // A word to know by heart is said whole as her finger starts it
             if soundsSaid == 0, along > 0.05 {
                 soundsSaid = sounds.count
@@ -255,11 +320,12 @@ struct ReadAlongView: View {
     }
 
     /// The end of a word: a sounded-out word is said whole (c, a, t... cat!), and on to the next.
-    private func wordDone() {
+    private func wordDone(tapped: Bool = false) {
         guard !listening, !done else { return }
         let word = sentence.words[at]
+        if tapped { helped.insert(at) }  // the tab read it for her
         Haptics.tap()
-        if !ReadAlong.heartWords.contains(ReadAlong.bare(word)) || soundsSaid == 0 {
+        if !ReadAlong.isHeart(word, name: Kid.name) || soundsSaid == 0 {
             Task {
                 try? await Task.sleep(for: .seconds(0.35))  // after the last sound
                 Speaker.shared.say(Speaker.book + ReadAlong.bare(word))
@@ -294,13 +360,23 @@ struct ReadAlongView: View {
             try? await Task.sleep(for: .seconds(4))
             await Speaker.shared.finishSpeaking()
             guard !Task.isCancelled else { return }
-            next += 1
-            start(ReadAlong.sentences[next % ReadAlong.sentences.count])
+            // Up or down the ladder, by how much help she needed
+            let was = level
+            (level, easy, hard) = ReadAlong.step(level: level, easy: easy, hard: hard, helped: helped.count, words: sentence.words.count)
+            next = level == was ? next + 1 : 0
+            if level != was {
+                say(level > was ? "You're reading so well! Let's try longer ones!" : "Let's read some shorter ones together!")
+                await Speaker.shared.finishSpeaking()
+                try? await Task.sleep(for: .seconds(0.5))
+                guard !Task.isCancelled else { return }
+            }
+            start(current)
         }
     }
 
-    /// A word she wants to hear again.
-    private func help(with word: String) {
+    /// A word she wants to hear: before she's read it, it counts as help.
+    private func help(with word: String, at index: Int) {
+        if index >= at, !listening { helped.insert(index) }
         Haptics.tap()
         Speaker.shared.say(Speaker.book + ReadAlong.bare(word))
     }
