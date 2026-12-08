@@ -291,13 +291,17 @@ final class ScreenshotTests: XCTestCase {
             }
             let group = groups.first { $0.value.contains(game.title) }?.key
             // The section page, then the game's group (it pops up as a card) if it has one
+            // A slow moment (the app busy for a few seconds) isn't a failure: these taps wait longer and don't fail the
+            // test; a game that really can't be reached is pictured and counted below.
             let openPage = {
-                self.tap(section)
+                guard section.waitForExistence(timeout: 10) else { return }
+                section.tap()
                 sleep(1)
                 guard let group else { return }
                 let groupTile = self.app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", group)).firstMatch
-                for _ in 0..<6 where !groupTile.waitForExistence(timeout: 1) { self.app.swipeUp() }
-                self.tap(groupTile)
+                for _ in 0..<6 where !groupTile.waitForExistence(timeout: 2) { self.app.swipeUp() }
+                guard groupTile.exists else { return }
+                groupTile.tap()
                 sleep(1)
             }
             openPage()
@@ -308,8 +312,13 @@ final class ScreenshotTests: XCTestCase {
             // A page has at most a dozen tiles now, but swipe generously
             for _ in 0..<14 where !tile.waitForExistence(timeout: 1) { app.swipeUp() }
             // A tap during the trip home can be missed (it was once, on iPad landscape): go home and open the section again.
-            for _ in 0..<2 where !tile.waitForExistence(timeout: 3) {
-                goHome()
+            for attempt in 0..<2 where !tile.waitForExistence(timeout: 3) {
+                // Home and try again; the second time, start the app again in case something got stuck
+                if attempt == 0 { goHome() } else {
+                    app.terminate()
+                    app.launch()
+                    _ = section.waitForExistence(timeout: 20)
+                }
                 openPage()
                 for _ in 0..<14 where !tile.waitForExistence(timeout: 1) { app.swipeUp() }
             }
