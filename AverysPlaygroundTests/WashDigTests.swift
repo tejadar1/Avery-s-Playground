@@ -53,6 +53,23 @@ final class WashDigTests: XCTestCase {
         XCTAssertEqual(dig.holes.count, 1)
     }
 
+    func testEachDigIsAHarderDig() {
+        let first = Dig(level: 0), later = Dig(level: 5)
+        XCTAssertEqual(first.things.count, 3, "an egg and two bones")
+        XCTAssertEqual(later.things.count, 5, "then footprints and another bone")
+        XCTAssertLessThan(later.brushSize, first.brushSize, "a smaller brush")
+        for _ in 0..<50 {
+            let things = Dig(level: 5).things
+            for (i, a) in things.enumerated() {
+                XCTAssertTrue((0...1).contains(a.center.x - a.radius) && (0...1).contains(a.center.y + a.radius), "inside the pit")
+                for b in things[(i + 1)...] {
+                    XCTAssertGreaterThan(hypot(a.center.x - b.center.x, a.center.y - b.center.y), 0.29, "never so close that brushing one finds the other")
+                }
+            }
+        }
+        for thing in later.things { XCTAssertNotNil(UIImage(named: "Picture-" + thing.picture), thing.picture) }
+    }
+
     func testEveryDinoHasAPicture() {
         for dino in Dino.allCases { XCTAssertNotNil(UIImage(named: "Picture-" + dino.rawValue), dino.name) }
     }

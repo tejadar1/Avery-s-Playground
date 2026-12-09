@@ -14,7 +14,8 @@ enum Dino: String, CaseIterable {
 }
 
 /// A sandpit with a dinosaur egg and some bones buried in it. Brushing clears the sand in little round holes;
-/// a thing is found once most of it shows. Points are 0...1 across the pit.
+/// a thing is found once nearly all of it shows. Each dig is a little harder than the last: a smaller brush and more
+/// to find (bones, then footprints), hidden anywhere in the pit. Points are 0...1 across the pit.
 struct Dig: Equatable {
     struct Thing: Equatable {
         let picture: String
@@ -23,16 +24,23 @@ struct Dig: Equatable {
         var found = false
     }
 
-    /// The size of the hole the brush clears.
-    static let brush: CGFloat = 0.075
+    /// The size of the hole the brush clears: smaller after the first dig.
+    let brushSize: CGFloat
     private(set) var things: [Thing]
     private(set) var holes: [CGPoint] = []
 
-    init() {
-        let places = [CGPoint(x: 0.27, y: 0.3), CGPoint(x: 0.73, y: 0.3), CGPoint(x: 0.27, y: 0.72), CGPoint(x: 0.73, y: 0.72)].shuffled()
-        things = [Thing(picture: "dino-egg", center: places[0], radius: 0.15),
-                  Thing(picture: "bone", center: places[1], radius: 0.11),
-                  Thing(picture: "bone", center: places[2], radius: 0.11)]
+    /// `level` is how many digs she's done: the first has an egg and two bones, the next adds footprints, then
+    /// another bone.
+    init(level: Int = 0) {
+        brushSize = level == 0 ? 0.06 : 0.05
+        // Nine spots a third of the pit apart, nudged a little, so things are anywhere but never so close that
+        // brushing one uncovers its neighbor
+        let places = [0.17, 0.5, 0.83].flatMap { y in [0.17, 0.5, 0.83].map { x in
+            CGPoint(x: x + .random(in: -0.015...0.015), y: y + .random(in: -0.015...0.015))
+        } }.shuffled()
+        let extras: [(String, CGFloat)] = [("bone", 0.11), ("bone", 0.11), ("footprints", 0.12), ("bone", 0.11)]
+        things = [Thing(picture: "dino-egg", center: places[0], radius: 0.15)]
+            + extras.prefix(2 + min(level, 2)).enumerated().map { Thing(picture: $1.0, center: places[$0 + 1], radius: $1.1) }
     }
 
     var egg: Thing { things[0] }
@@ -51,7 +59,7 @@ struct Dig: Equatable {
         return found
     }
 
-    /// Most of it shows: at least 7 of 9 points across it are brushed clear.
+    /// Nearly all of it shows: at least 8 of 9 points across it are brushed clear.
     private func isUncovered(_ thing: Thing) -> Bool {
         let samples = [CGPoint.zero] + (0..<8).map { i in
             let angle = Double(i) / 8 * 2 * .pi
@@ -59,9 +67,9 @@ struct Dig: Equatable {
         }
         let clear = samples.filter { offset in
             let p = CGPoint(x: thing.center.x + offset.x, y: thing.center.y + offset.y)
-            return holes.contains { hypot($0.x - p.x, $0.y - p.y) < Self.brush }
+            return holes.contains { hypot($0.x - p.x, $0.y - p.y) < brushSize }
         }
-        return clear.count >= 7
+        return clear.count >= 8
     }
 }
 
@@ -69,7 +77,7 @@ struct DinoDigView: View {
     @Environment(\.isWide) private var isWide
     @AppStorage("dinoDigNext") private var next = 0
     @AppStorage("dinosFound") private var foundStore = ""
-    @State private var dig = Dig()
+    @State private var dig = Dig(level: UserDefaults.standard.integer(forKey: "dinoDigNext"))
     @State private var brushTip: CGPoint?
     @State private var cracks = 0
     @State private var hatched = false
@@ -196,6 +204,8 @@ struct DinoDigView: View {
             say("You found an egg! Something is moving inside! Tap the egg!")
         } else if thing.picture == "bone" {
             say("A dinosaur bone! Keep brushing!")
+        } else if thing.picture == "footprints" {
+            say("Dinosaur footprints! Stomp stomp! Keep brushing!")
         } else {
             say("An egg! A dinosaur egg! Keep brushing!")
         }
@@ -220,7 +230,7 @@ struct DinoDigView: View {
         Haptics.tap()
         next += 1
         withAnimation(.spring) {
-            dig = Dig()
+            dig = Dig(level: next)
             cracks = 0
             hatched = false
         }
@@ -255,7 +265,7 @@ private enum DigArt {
     }
 
     static func drawSand(_ dig: Dig, in context: inout GraphicsContext, size: CGSize) {
-        let s = size.width, r = Dig.brush * s
+        let s = size.width, r = dig.brushSize * s
         context.drawLayer { layer in
             layer.fill(Path(CGRect(origin: .zero, size: size)), with: .color(sand))
             for i in 0..<40 {
