@@ -161,7 +161,7 @@ CLANK! CLANK! Bolt and Coco built and built.
 Calm. Nice and cozy, like a quiet story.
 Canvas
 Cat
-Caught it! Give the balloon back to the girl!
+Caught it! Give the balloon back to Avery!
 Caw caw!
 Chocolate frosting,
 Chore time! Let's help at home.
@@ -667,7 +667,7 @@ Good morning, sunshine!
 Good night!
 Good night, moon.
 Got her! Now take the kitty home to her house!
-Got it! Take the ball back to the puppy!
+Got it! Take the ball back to Mochi!
 Gown
 Gown! Fashion show time!
 Gown! Holy guacamole, I love it!
@@ -1136,6 +1136,7 @@ Mochi says hello
 Mochi says thank you! Lick lick!
 Mochi sits on the mat.
 Mochi wants hugs! Rub her with your finger.
+Mochi's ball is stuck on the roof! Fly up and get it!
 MochiBody
 MochiHead
 MochiHeadSleep
@@ -1681,7 +1682,6 @@ The little red hen found some wheat.
 The moon fits! Snap snap!
 The oval fits! Snap snap!
 The pig is in the mud. Oh no, pig!
-The puppy's ball is stuck on the roof! Fly up and get it!
 The rectangle fits! Snap snap!
 The second pig built a house of sticks.
 The square fits! Snap snap!

@@ -21,15 +21,15 @@ enum SuperCoco {
                 thanks: "Super Coco to the rescue! The kitty is safe!"),
         Mission(picture: "balloon", start: CGPoint(x: 0.64, y: 0.14), home: CGPoint(x: 0.56, y: 0.78),
                 ask: "Oops! A balloon is floating away! Catch it!",
-                carry: "Caught it! Give the balloon back to the girl!",
+                carry: "Caught it! Give the balloon back to \(Kid.name)!",
                 thanks: "Hooray! Super Coco saved the balloon!"),
         Mission(picture: "egg", start: CGPoint(x: 0.28, y: 0.9), home: CGPoint(x: 0.2, y: 0.34),
                 ask: "Uh oh! An egg fell out of the nest! Pick it up gently!",
                 carry: "Gently, gently! Fly the egg back up to its nest!",
                 thanks: "The egg is safe and sound! Super Coco did it!"),
         Mission(picture: "ball", start: CGPoint(x: 0.8, y: 0.5), home: CGPoint(x: 0.4, y: 0.84),
-                ask: "The puppy's ball is stuck on the roof! Fly up and get it!",
-                carry: "Got it! Take the ball back to the puppy!",
+                ask: "Mochi's ball is stuck on the roof! Fly up and get it!",
+                carry: "Got it! Take the ball back to Mochi!",
                 thanks: "Woof woof! Thank you, Super Coco!"),
     ]
 
@@ -48,6 +48,8 @@ struct SuperCocoView: View {
     @State private var cheer = ""
     @State private var cheerCount = 0
     @State private var wins = 0
+    /// Where she's just been, for a trail of sparkles behind her as she flies.
+    @State private var trail: [CGPoint] = []
 
     private var mission: SuperCoco.Mission { SuperCoco.missions[next % SuperCoco.missions.count] }
 
@@ -55,15 +57,37 @@ struct SuperCocoView: View {
         VStack(spacing: 8 * uiScale) {
             CocoSays(text: cheer, hops: cheerCount, cheers: wins)
             GeometryReader { geo in
-                let w = geo.size.width, h = geo.size.height, unit = min(w, h)
+                // Never taller than 1.2 times as wide, so the tree, its nest and the house keep the same layout on a tall
+                // phone as on an iPad; the scene sits on the ground with open sky above
+                let w = geo.size.width, h = min(geo.size.height, w * 1.2), unit = min(w, h)
                 let point = { (p: CGPoint) in CGPoint(x: p.x * w, y: p.y * h) }
                 ZStack(alignment: .topLeading) {
-                    // The neighbourhood: a tree with a nest, a house, the girl and the puppy
+                    // The neighbourhood: a tree with a nest, a house, flowers in the grass, and Avery and Mochi waiting
                     Picture("tree", size: unit * 0.5).position(point(CGPoint(x: 0.2, y: 0.6)))
                     Picture("nest", size: unit * 0.14).position(point(CGPoint(x: 0.2, y: 0.38)))
                     Picture("house", size: unit * 0.36).position(point(CGPoint(x: 0.8, y: 0.66)))
-                    Picture("girl", size: unit * 0.2).position(point(CGPoint(x: 0.56, y: 0.82)))
-                    Picture("dog", size: unit * 0.17).position(point(CGPoint(x: 0.4, y: 0.87)))
+                    ForEach([CGPoint(x: 0.07, y: 0.93), CGPoint(x: 0.3, y: 0.95), CGPoint(x: 0.68, y: 0.94), CGPoint(x: 0.95, y: 0.9)], id: \.x) { spot in
+                        Picture("flower", size: unit * 0.07).position(point(spot))
+                    }
+                    Picture("avery", size: unit * 0.26).position(point(CGPoint(x: 0.56, y: 0.8)))
+                    Image("Icon-pet").resizable().scaledToFit().frame(width: unit * 0.2, height: unit * 0.2)
+                        .position(point(CGPoint(x: 0.4, y: 0.86)))
+                    // Her shadow on the grass, bigger and darker the lower she flies
+                    Ellipse()
+                        .fill(Color.outline.opacity(0.08 + 0.14 * coco.y))
+                        .frame(width: unit * (0.08 + 0.12 * coco.y), height: unit * (0.02 + 0.03 * coco.y))
+                        .position(point(CGPoint(x: coco.x, y: 0.96)))
+                        .allowsHitTesting(false)
+                    // A trail of sparkles where she's just flown
+                    ForEach(Array(trail.enumerated()), id: \.offset) { n, spot in
+                        Image(systemName: "sparkle")
+                            .font(.system(size: unit * (0.02 + 0.006 * CGFloat(n)), weight: .bold))
+                            .foregroundStyle(Color(red: 1.0, green: 0.82, blue: 0.3))
+                            .shadow(color: Color.outline.opacity(0.3), radius: 0, x: 1, y: 1)
+                            .opacity(Double(n + 1) / Double(trail.count + 1))
+                            .position(point(spot))
+                            .allowsHitTesting(false)
+                    }
                     // The thing to rescue: where it's waiting, in Super Coco's arms, or home safe
                     if !carrying {
                         Picture(mission.picture, size: unit * 0.13)
@@ -74,7 +98,7 @@ struct SuperCocoView: View {
                         .position(point(mission.home))
                     // Super Coco, tilting into the way she's flying, the thing she carries hanging below
                     VStack(spacing: -unit * 0.05) {
-                        Picture("super-coco", size: unit * 0.26)
+                        Picture("super-coco", size: unit * 0.32)
                             .scaleEffect(x: facingLeft ? -1 : 1)
                             .rotationEffect(.degrees(tilt))
                         if carrying {
@@ -84,16 +108,21 @@ struct SuperCocoView: View {
                     }
                     .position(point(coco))
                 }
+                .frame(width: w, height: h)
                 .contentShape(Rectangle())
                 .gesture(
                     DragGesture(minimumDistance: 0)
                         .onChanged { drag in fly(to: CGPoint(x: drag.location.x / w, y: drag.location.y / h)) }
-                        .onEnded { _ in withAnimation(.spring(response: 0.5, dampingFraction: 0.5)) { tilt = 0 } }
+                        .onEnded { _ in
+                            withAnimation(.spring(response: 0.5, dampingFraction: 0.5)) { tilt = 0 }
+                            withAnimation(.easeOut(duration: 0.6)) { trail = [] }
+                        }
                 )
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(carrying ? mission.carry : mission.ask)
                 .accessibilityIdentifier("Super Coco sky")
                 .accessibilityAction { fly(to: carrying ? mission.home : mission.start) }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
             }
             .padding(.horizontal)
         }
@@ -108,6 +137,11 @@ struct SuperCocoView: View {
         let target = CGPoint(x: min(max(point.x, 0.08), 0.92), y: min(max(point.y, 0.1), 0.9))
         let dx = target.x - coco.x
         if abs(dx) > 0.005 { facingLeft = dx < 0 }
+        // A sparkle where she was, every little way she flies; the last eight stay
+        let last = trail.last ?? coco
+        if hypot(last.x - target.x, last.y - target.y) > 0.04 {
+            trail = Array((trail + [coco]).suffix(8))
+        }
         withAnimation(.interactiveSpring(response: 0.45, dampingFraction: 0.7)) {
             coco = target
             tilt = max(-25, min(25, dx * 300))
