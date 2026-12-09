@@ -66,7 +66,8 @@ struct Picture: View {
     /// The same thing whole, for a scene: a person's or an animal's full-body picture when there is one (Art/people.py,
     /// Art/animals.py). Their plain pictures are faces: right on a card, a floating head on a table or up a tree.
     static func whole(_ name: String, size: CGFloat) -> Picture {
-        Picture(UIImage(named: "Picture-\(name)-full") == nil ? name : name + "-full", size: size)
+        let whole = "\(name)-full"
+        return Picture(UIImage(named: "Picture-" + whole) == nil ? name : whole, size: size)
     }
 }
 

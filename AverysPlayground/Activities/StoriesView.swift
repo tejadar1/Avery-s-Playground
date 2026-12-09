@@ -380,7 +380,7 @@ private struct StoryScene: View {
                     ForEach(Array(ground.enumerated()), id: \.offset) { index, name in
                         let scale: CGFloat = index == 0 ? 1 : 0.86
                         if let height = Self.people[name] {
-                            Picture(name + "-full", size: size * scale * 1.15 * height)
+                            Picture.whole(name, size: size * scale * 1.15 * height)
                         } else {
                             Picture(name, size: size * scale)
                         }
