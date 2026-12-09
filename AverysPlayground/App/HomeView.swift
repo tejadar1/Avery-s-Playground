@@ -295,12 +295,12 @@ private struct GroupTile: View {
 
     var body: some View {
         VStack(spacing: 4 * uiScale) {
-            HStack(spacing: -44 * uiScale) {
+            HStack(spacing: -42 * uiScale) {
                 ForEach(Array(games.prefix(3).enumerated()), id: \.offset) { index, activity in
                     Image(activity.icon)
                         .resizable()
                         .scaledToFit()
-                        .frame(height: 84 * uiScale)
+                        .frame(height: 76 * uiScale)
                         .rotationEffect(.degrees(Double(index - 1) * 10))
                 }
             }
@@ -314,6 +314,7 @@ private struct GroupTile: View {
                 .minimumScaleFactor(0.6)
                 .foregroundStyle(.white)
                 .shadow(color: Color.outline.opacity(0.5), radius: 0, x: 2, y: 2)
+                .padding(.horizontal, 12 * uiScale)  // a long name shrinks to fit inside the tile
         }
         .frame(maxWidth: .infinity, minHeight: 160 * uiScale)
         .cartoonCard(group.color)
@@ -455,8 +456,11 @@ private struct ActivityTile: View {
                 .accessibilityHidden(true)
             Text(activity.title)
                 .font(.kid(24))
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
                 .foregroundStyle(.white)
                 .shadow(color: Color.outline.opacity(0.5), radius: 0, x: 2, y: 2)
+                .padding(.horizontal, 12 * uiScale)  // a long name shrinks to fit inside the tile
         }
         .frame(maxWidth: .infinity, minHeight: 160 * uiScale)
         .cartoonCard(activity.color)
