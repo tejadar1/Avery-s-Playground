@@ -204,6 +204,7 @@ for name in re.findall(r'case \.\w+: "([^"]+)"', wash.split("var name")[1].split
 dig = src["DinoDigView.swift"]
 for name in re.findall(r'case \.\w+: "([^"]+)"', dig.split("var name")[1].split("}")[0] + "}"):
     lines.add(f"ROAR! It's a baby {name}! Hello, little dino!")
+    lines.add(f"You dug up a {name} fossil! Dinosaurs lived long, long ago!")
 
 # Discover: In, On, Under asks for each toy and place; Ramps counts the floor; Bella names the life cycle stages
 positions = src["PositionsView.swift"]

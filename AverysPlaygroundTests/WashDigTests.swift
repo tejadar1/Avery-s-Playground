@@ -32,7 +32,7 @@ final class WashDigTests: XCTestCase {
 
     func testBrushingOverAThingFindsIt() {
         var dig = Dig()
-        let egg = dig.egg
+        let egg = dig.egg!
         XCTAssertFalse(dig.allFound)
         var found: [Dig.Thing] = []
         // Brush back and forth across the egg
@@ -42,13 +42,13 @@ final class WashDigTests: XCTestCase {
             }
         }
         XCTAssertEqual(found.map(\.picture), ["dino-egg"])
-        XCTAssertTrue(dig.egg.found)
+        XCTAssertTrue(dig.egg!.found)
         XCTAssertFalse(dig.allFound, "the bones are still buried")
     }
 
     func testOneDabDoesNotUncoverAnything() {
         var dig = Dig()
-        XCTAssertTrue(dig.brush(at: dig.egg.center).isEmpty)
+        XCTAssertTrue(dig.brush(at: dig.egg!.center).isEmpty)
         XCTAssertTrue(dig.brush(at: CGPoint(x: 2, y: 2)).isEmpty, "outside the pit")
         XCTAssertEqual(dig.holes.count, 1)
     }
@@ -56,7 +56,9 @@ final class WashDigTests: XCTestCase {
     func testEachDigIsAHarderDig() {
         let first = Dig(level: 0), later = Dig(level: 5)
         XCTAssertEqual(first.things.count, 3, "an egg and two bones")
-        XCTAssertEqual(later.things.count, 5, "then footprints and another bone")
+        XCTAssertNotNil(first.egg)
+        XCTAssertNil(Dig(level: 1).egg, "the next dig is a fossil dig, with no egg")
+        XCTAssertEqual(later.things.count, 5, "then footprints and more bones")
         XCTAssertLessThan(later.brushSize, first.brushSize, "a smaller brush")
         for _ in 0..<50 {
             let things = Dig(level: 5).things

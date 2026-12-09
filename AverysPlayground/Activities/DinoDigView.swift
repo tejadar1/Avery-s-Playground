@@ -29,8 +29,9 @@ struct Dig: Equatable {
     private(set) var things: [Thing]
     private(set) var holes: [CGPoint] = []
 
-    /// `level` is how many digs she's done: the first has an egg and two bones, the next adds footprints, then
-    /// another bone.
+    /// `level` is how many digs she's done. Every other dig hides a dinosaur egg to hatch; the ones between are
+    /// fossil digs, with no egg: dig up all the bones and footprints and the dinosaur's fossil appears. Each dig
+    /// has a little more to find.
     init(level: Int = 0) {
         brushSize = level == 0 ? 0.06 : 0.05
         // Nine spots a third of the pit apart, nudged a little, so things are anywhere but never so close that
@@ -38,12 +39,15 @@ struct Dig: Equatable {
         let places = [0.17, 0.5, 0.83].flatMap { y in [0.17, 0.5, 0.83].map { x in
             CGPoint(x: x + .random(in: -0.015...0.015), y: y + .random(in: -0.015...0.015))
         } }.shuffled()
-        let extras: [(String, CGFloat)] = [("bone", 0.11), ("bone", 0.11), ("footprints", 0.12), ("bone", 0.11)]
-        things = [Thing(picture: "dino-egg", center: places[0], radius: 0.15)]
-            + extras.prefix(2 + min(level, 2)).enumerated().map { Thing(picture: $1.0, center: places[$0 + 1], radius: $1.1) }
+        let hasEgg = level.isMultiple(of: 2)
+        let extras: [(String, CGFloat)] = [("bone", 0.11), ("bone", 0.11), ("footprints", 0.12), ("bone", 0.11), ("bone", 0.11)]
+        let count = 2 + min(level, 2) + (hasEgg ? 0 : 1)
+        things = (hasEgg ? [Thing(picture: "dino-egg", center: places[0], radius: 0.11)] : [])
+            + extras.prefix(count).enumerated().map { Thing(picture: $1.0, center: places[$0 + 1], radius: $1.1) }
     }
 
-    var egg: Thing { things[0] }
+    /// The egg to hatch, on an egg dig.
+    var egg: Thing? { things.first { $0.picture == "dino-egg" } }
     var allFound: Bool { things.allSatisfy(\.found) }
 
     /// Brushes the sand away at `point`. Returns the things that just came into view.
@@ -140,12 +144,11 @@ struct DinoDigView: View {
     }
 
     private func pit(side: CGFloat) -> some View {
-        let egg = dig.egg
-        return ZStack {
+        ZStack {
             // The dirt under the sand, with the bones
             Canvas { context, size in DigArt.drawUnder(dig, in: &context, size: size) }
             // The egg, apart so it can wobble and crack
-            if !hatched {
+            if let egg = dig.egg, !hatched {
                 Picture("dino-egg", size: egg.radius * 2.3 * side)
                     .overlay { Canvas { context, size in DigArt.drawCracks(cracks, in: &context, size: size) } }
                     .wiggle(cracks)
@@ -155,7 +158,10 @@ struct DinoDigView: View {
             }
             Canvas { context, size in DigArt.drawSand(dig, in: &context, size: size) }
             if hatched {
+                // A hatched baby, or on a fossil dig, the dinosaur's fossil: bone-pale, from long, long ago
                 Picture(dino.rawValue, size: side * 0.55)
+                    .saturation(dig.egg == nil ? 0 : 1)
+                    .brightness(dig.egg == nil ? 0.25 : 0)
                     .boing(wins)
                     .position(x: side / 2, y: side / 2)
                     .transition(.scale(scale: 0.2).combined(with: .opacity))
@@ -181,7 +187,8 @@ struct DinoDigView: View {
                     brushTip = nil
                     let tapped = hypot(value.translation.width, value.translation.height) < 12
                     let point = CGPoint(x: value.location.x / side, y: value.location.y / side)
-                    if tapped, dig.allFound, !hatched, hypot(point.x - egg.center.x, point.y - egg.center.y) < egg.radius * 1.3 { crack() }
+                    if tapped, dig.allFound, !hatched, let egg = dig.egg,
+                       hypot(point.x - egg.center.x, point.y - egg.center.y) < egg.radius * 1.3 { crack() }
                 }
         )
         .accessibilityElement(children: .ignore)
@@ -199,7 +206,15 @@ struct DinoDigView: View {
         Haptics.success()
         Sounds.shared.play(.ding)
         finds += 1
-        if dig.allFound {
+        if dig.allFound, dig.egg == nil {
+            // A fossil dig: every piece found, and the dinosaur's fossil appears
+            brushTip = nil
+            Sounds.shared.play(.sparkle)
+            withAnimation(.spring(response: 0.5, dampingFraction: 0.6)) { hatched = true }
+            wins += 1
+            foundStore = (collection.union([dino.rawValue])).sorted().joined(separator: ",")
+            say("You dug up a \(dino.name) fossil! Dinosaurs lived long, long ago!")
+        } else if dig.allFound {
             brushTip = nil
             say("You found an egg! Something is moving inside! Tap the egg!")
         } else if thing.picture == "bone" {
