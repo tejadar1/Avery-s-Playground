@@ -69,7 +69,7 @@ final class RampScene: SKScene {
         addChild(edge)
         // Numbers on round white badges along the floor past the ramp, to count how far it went
         let spacing = (size.width - rampEnd) / CGFloat(Ramp.marks)
-        let badge = min(22, floorY * 0.3)
+        let badge = min(22, floorY * 0.3, spacing * 0.38)  // never wider than the space between numbers (a phone)
         for n in 1...Ramp.marks {
             let x = rampEnd + spacing * (CGFloat(n) - 0.5)
             let disc = SKShapeNode(circleOfRadius: badge)
@@ -92,7 +92,8 @@ final class RampScene: SKScene {
         }
         // The wooden ramp: a wedge from the top on the left down to the floor, with a darker shaded underside,
         // a shine along the slope and a little grain
-        let top = floorY + size.height * height.share
+        // As tall as the scene allows, but on a tall phone no taller than a wide screen would make it
+        let top = floorY + min(size.height, size.width * 0.75) * height.share
         let wedge = CGMutablePath()
         wedge.addLines(between: [CGPoint(x: 0, y: floorY), CGPoint(x: 0, y: top), CGPoint(x: rampEnd, y: floorY)])
         wedge.closeSubpath()

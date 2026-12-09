@@ -107,7 +107,7 @@ struct ScaleView: View {
             Image("Picture-scale-pan").resizable().scaledToFit()
             HStack(spacing: -size * 0.12) {
                 ForEach(Array(things.enumerated()), id: \.offset) { _, thing in
-                    Picture(thing.picture, size: size * 0.52)
+                    Picture.whole(thing.picture, size: size * 0.52)
                 }
             }
             .frame(height: size * 0.52, alignment: .bottom)
@@ -122,7 +122,7 @@ struct ScaleView: View {
     private func shelfRow(across: Int, middle: CGFloat) -> some View {
         LazyVGrid(columns: Array(repeating: GridItem(.fixed(68 * uiScale), spacing: 10 * uiScale), count: across), spacing: 10 * uiScale) {
             ForEach(shelf, id: \.self) { thing in
-                Picture(thing.picture, size: 56 * uiScale)
+                Picture.whole(thing.picture, size: 56 * uiScale)
                     .padding(6 * uiScale)
                     .cartoonCard(.white, cornerRadius: 16 * uiScale)
                     .gesture(

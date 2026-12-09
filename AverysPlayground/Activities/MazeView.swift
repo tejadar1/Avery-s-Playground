@@ -200,7 +200,7 @@ struct MazeView: View {
             }
             Picture("bone", size: cell * 0.6)
                 .position(center(maze.goal))
-            Picture("dog", size: cell * 0.72)
+            Image("Icon-pet").resizable().scaledToFit().frame(width: cell * 0.8, height: cell * 0.8)  // Mochi herself
                 // Hops at the start, so it's clear she's the one to drag.
                 .phaseAnimator([CGFloat(0), -cell * 0.12]) { content, hop in
                     content.offset(y: walk.trail.count == 1 ? hop : 0)

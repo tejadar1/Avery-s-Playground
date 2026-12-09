@@ -90,7 +90,7 @@ struct SuperCocoView: View {
                     }
                     // The thing to rescue: where it's waiting, in Super Coco's arms, or home safe
                     if !carrying {
-                        Picture(mission.picture, size: unit * 0.13)
+                        Picture.whole(mission.picture, size: unit * 0.15)
                             .position(point(delivered ? mission.home : mission.start))
                             .wiggle(cheerCount)
                     }
@@ -102,7 +102,7 @@ struct SuperCocoView: View {
                             .scaleEffect(x: facingLeft ? -1 : 1)
                             .rotationEffect(.degrees(tilt))
                         if carrying {
-                            Picture(mission.picture, size: unit * 0.12)
+                            Picture.whole(mission.picture, size: unit * 0.14)
                                 .transition(.scale.combined(with: .opacity))
                         }
                     }

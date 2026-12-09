@@ -65,7 +65,7 @@ struct PositionsView: View {
                         .position(x: Positions.table.midX * w, y: Positions.table.midY * h)
                         .allowsHitTesting(false)
                     // The toy, behind the box's front when it's in the box
-                    Picture(toy, size: unit * 0.16)
+                    Picture.whole(toy, size: unit * 0.18)
                         .shadow(color: Color.outline.opacity(dragging == nil ? 0 : 0.3), radius: 8, y: 8)
                         .scaleEffect(dragging == nil ? 1 : 1.15)
                         .position(dragging ?? CGPoint(x: at.x * w, y: at.y * h))

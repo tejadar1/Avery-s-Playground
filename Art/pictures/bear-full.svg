@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 290">
+  <!-- bear, whole and sitting, for scenes: the face picture on a body drawn by Art/animals.py -->
+<ellipse cx="52" cy="266" rx="26" ry="16" fill="#B07A4F" stroke="#4A2C2A" stroke-width="5"/>
+<ellipse cx="148" cy="266" rx="26" ry="16" fill="#B07A4F" stroke="#4A2C2A" stroke-width="5"/>
+<clipPath id="b"><ellipse cx="100" cy="222" rx="64" ry="56"/></clipPath><ellipse cx="100" cy="222" rx="64" ry="56" fill="#B07A4F"/><ellipse clip-path="url(#b)" cx="100" cy="290" rx="90" ry="40" fill="#8A5A36"/>
+<ellipse cx="100" cy="236" rx="34" ry="36" fill="#E8B57E"/>
+<ellipse cx="100" cy="222" rx="64" ry="56" fill="none" stroke="#4A2C2A" stroke-width="5"/>
+<ellipse cx="80" cy="272" rx="16" ry="12" fill="#B07A4F" stroke="#4A2C2A" stroke-width="5"/>
+<ellipse cx="120" cy="272" rx="16" ry="12" fill="#B07A4F" stroke="#4A2C2A" stroke-width="5"/>
+<svg x="0" y="0" width="200" height="200" viewBox="0 0 200 200">
+<clipPath id="fk57"><path d="M34 62 a22 22 0 1 0 44 0 a22 22 0 1 0 -44 0Z"/></clipPath><path d="M34 62 a22 22 0 1 0 44 0 a22 22 0 1 0 -44 0Z" fill="#B07A4F"/><g clip-path="url(#fk57)"><ellipse cx="100" cy="210" rx="150" ry="80" fill="#8A5A36"/><clipPath id="fk56"><path d="M45 64 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0Z"/></clipPath><path d="M45 64 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0Z" fill="#E8B57E"/><path d="M45 64 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0Z" fill="none" stroke="#4A2C2A" stroke-width="0" stroke-linejoin="round"/></g><path d="M34 62 a22 22 0 1 0 44 0 a22 22 0 1 0 -44 0Z" fill="none" stroke="#4A2C2A" stroke-width="7" stroke-linejoin="round"/>
+<clipPath id="fk59"><path d="M122 62 a22 22 0 1 0 44 0 a22 22 0 1 0 -44 0Z"/></clipPath><path d="M122 62 a22 22 0 1 0 44 0 a22 22 0 1 0 -44 0Z" fill="#B07A4F"/><g clip-path="url(#fk59)"><ellipse cx="100" cy="210" rx="150" ry="80" fill="#8A5A36"/><clipPath id="fk58"><path d="M133 64 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0Z"/></clipPath><path d="M133 64 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0Z" fill="#E8B57E"/><path d="M133 64 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0Z" fill="none" stroke="#4A2C2A" stroke-width="0" stroke-linejoin="round"/></g><path d="M122 62 a22 22 0 1 0 44 0 a22 22 0 1 0 -44 0Z" fill="none" stroke="#4A2C2A" stroke-width="7" stroke-linejoin="round"/>
+<clipPath id="fk60"><path d="M42 112 a58 58 0 1 0 116 0 a58 58 0 1 0 -116 0Z"/></clipPath><path d="M42 112 a58 58 0 1 0 116 0 a58 58 0 1 0 -116 0Z" fill="#B07A4F"/><g clip-path="url(#fk60)"><ellipse cx="100" cy="210" rx="150" ry="80" fill="#8A5A36"/><ellipse cx="74" cy="78" rx="18" ry="10" fill="#fff" opacity=".45"/></g><path d="M42 112 a58 58 0 1 0 116 0 a58 58 0 1 0 -116 0Z" fill="none" stroke="#4A2C2A" stroke-width="7" stroke-linejoin="round"/>
+<clipPath id="fk61"><path d="M70 132 a30 22 0 1 0 60 0 a30 22 0 1 0 -60 0Z"/></clipPath><path d="M70 132 a30 22 0 1 0 60 0 a30 22 0 1 0 -60 0Z" fill="#E8B57E"/><g clip-path="url(#fk61)"><ellipse cx="100" cy="164" rx="150" ry="18" fill="#D29A5F"/></g><path d="M70 132 a30 22 0 1 0 60 0 a30 22 0 1 0 -60 0Z" fill="none" stroke="#4A2C2A" stroke-width="7" stroke-linejoin="round"/>
+<clipPath id="fk62"><path d="M89 122 a11 7.5 0 1 0 22 0 a11 7.5 0 1 0 -22 0Z"/></clipPath><path d="M89 122 a11 7.5 0 1 0 22 0 a11 7.5 0 1 0 -22 0Z" fill="#4A2C2A"/><path d="M89 122 a11 7.5 0 1 0 22 0 a11 7.5 0 1 0 -22 0Z" fill="none" stroke="#4A2C2A" stroke-width="3" stroke-linejoin="round"/>
+<path d="M100 128 v8 M88 138 Q100 146 112 138" fill="none" stroke="#4A2C2A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="78" cy="100" r="7" fill="#4A2C2A"/><circle cx="75.9" cy="97.55" r="2.4499999999999997" fill="#fff"/><circle cx="122" cy="100" r="7" fill="#4A2C2A"/><circle cx="119.9" cy="97.55" r="2.4499999999999997" fill="#fff"/>
+<ellipse cx="66" cy="124" rx="9" ry="5.8500000000000005" fill="#F49AC1" opacity=".75"/><ellipse cx="134" cy="124" rx="9" ry="5.8500000000000005" fill="#F49AC1" opacity=".75"/>
+</svg>
+</svg>

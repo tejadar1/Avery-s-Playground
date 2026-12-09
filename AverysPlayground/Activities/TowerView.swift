@@ -36,7 +36,7 @@ struct TowerView: View {
         VStack(spacing: 12 * uiScale) {
             CocoSays(text: cheer, hops: cheerCount, cheers: wins)
             GeometryReader { geo in
-                let unit = min(geo.size.height / 4.9, geo.size.width / 5)  // tower (3.5 blocks tall) plus the floor row
+                let unit = min(geo.size.height / 4.9, geo.size.width / 4)  // tower (3.5 blocks tall) plus the floor row (3.75 blocks wide)
                 VStack(spacing: 0) {
                     // The tower, biggest at the bottom
                     VStack(spacing: 0) {
