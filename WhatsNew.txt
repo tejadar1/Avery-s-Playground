@@ -2,3 +2,4 @@
 - Tile names stay inside their tiles ("Shapes & Colors" and "Balance Scale" ran to the edges), and the fanned icons on group tiles stay inside too.
 - Dino Dig is harder and different each time: a smaller brush and a smaller egg, things hidden anywhere in the sand, and more to find with each dig. Every other dig is a fossil dig with no egg: dig up all the bones and footprints and the dinosaur's fossil appears.
 - Super Coco looks better: she's bigger, leaves a trail of sparkles as she flies and has a shadow on the grass below her; Avery and Mochi (instead of a girl's and a puppy's faces) wait for the balloon and the ball; flowers in the grass; and on iPhone the nest sits on the tree instead of floating in the sky.
+- In Stories, people stand head to toe instead of appearing as floating heads: the girl, boy, mom, dad, grandma and grandpa now have full bodies in their own clothes.

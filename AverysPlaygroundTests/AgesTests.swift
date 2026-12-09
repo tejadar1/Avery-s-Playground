@@ -93,3 +93,11 @@ final class AnnouncementTests: XCTestCase {
         XCTAssertFalse(NewGames.shouldAnnounce(hiding: "abacus,shapes,shades", defaults), "nothing new she can see")
     }
 }
+
+final class PeopleTests: XCTestCase {
+    func testPeopleInStoriesStandHeadToToe() {
+        for name in ["girl", "boy", "mom", "mom-laugh", "dad", "grandma", "grandpa"] {
+            XCTAssertNotNil(UIImage(named: "Picture-\(name)-full"), name)
+        }
+    }
+}

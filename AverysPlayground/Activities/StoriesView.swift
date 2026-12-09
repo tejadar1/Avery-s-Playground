@@ -363,6 +363,9 @@ private struct BookCover: View {
 private struct StoryScene: View {
     let page: Story.Page
     private static let sky: Set<String> = ["sun", "moon", "star", "sleep"]
+    /// People stand in the scene head to toe (their face pictures alone looked like floating heads), children a
+    /// little shorter than grown-ups. Art/people.py draws them.
+    private static let people: [String: CGFloat] = ["girl": 0.85, "boy": 0.85, "mom": 1, "mom-laugh": 1, "dad": 1, "grandma": 1, "grandpa": 1]
 
     var body: some View {
         GeometryReader { geo in
@@ -375,7 +378,12 @@ private struct StoryScene: View {
                     .clipped()
                 HStack(alignment: .bottom, spacing: size * 0.04) {
                     ForEach(Array(ground.enumerated()), id: \.offset) { index, name in
-                        Picture(name, size: index == 0 ? size : size * 0.86)
+                        let scale: CGFloat = index == 0 ? 1 : 0.86
+                        if let height = Self.people[name] {
+                            Picture(name + "-full", size: size * scale * 1.15 * height)
+                        } else {
+                            Picture(name, size: size * scale)
+                        }
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
